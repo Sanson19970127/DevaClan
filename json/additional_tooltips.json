@@ -18,8 +18,8 @@
         "chinese": "重置"
       },
       "descriptions": {
-        "english": "Kill a friendly unit and resummon it in its position. Triggers death and summon effects. Removes temporary buffs and debuffs, except [sanson.DevaClan_karmergy].",
-        "chinese": "消灭一个友方角色，再在原位置召唤它。触发死亡与召唤效果，清除临时增益与减益，但保留[sanson.DevaClan_karmergy]。"
+        "english": "Kill a friendly unit and resummon it in its position. Triggers death effects, but not summon effects. Removes temporary buffs and debuffs, except [sanson.DevaClan_karmergy].",
+        "chinese": "消灭一个友方角色，再在原位置召唤它。触发死亡效果，但不触发召唤效果。清除临时增益与减益，但保留[sanson.DevaClan_karmergy]。"
       }
     },
     {

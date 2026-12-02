@@ -58,7 +58,7 @@
         {
           "id": "MaraChampion",
           "card_data": "@Mara",
-          "starter_card": "@Mantra",
+          "starter_card": "@Indulgence",
           "upgrade_tree": [
             [
               "@MaraCreator1",

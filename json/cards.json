@@ -14,10 +14,11 @@
       "targets_room": true,
       "targetless": true,
       "effects": [
-        "@MantraEffect"
+        "@MantraEffect",
+        "@KarmergyZero"
       ],
       "pools": [
-        "StarterCardsOnly"
+        "MegaPool"
       ],
       "traits": [],
       "descriptions": {
@@ -26,8 +27,8 @@
       },
       "lore_tooltips": [
         {
-          "english": "Mara Podian is a master of energy manipulation. With but a single utterance, he can draw limitless energy from the void and store it within thought-formed incantations for later use.",
-          "chinese": "魔罗波甸是操纵能量的大师。仅凭一句话语，他就能从虚空中提取无穷无尽的能量，并将其储存在由思想构成的咒文中以供使用。"
+          "english": "Mara poshin is a master of energy manipulation. With but a single utterance, he can draw limitless energy from the void and store it within thought-formed incantations for later use.",
+          "chinese": "魔罗波旬是操纵能量的大师。仅凭一句话语，他就能从虚空中提取无穷无尽的能量，并将其储存在由思想构成的咒文中以供使用。"
         }
       ]
     },
@@ -87,8 +88,8 @@
         "chinese": "修罗斩击"
       },
       "descriptions": {
-        "english": "Attack immediately.",
-        "chinese": "立刻攻击。"
+        "english": "Attack immediately with Sweep for this attack only.",
+        "chinese": "立刻进行一次具有横扫的攻击。"
       },
       "is_an_ability": true,
       "cooldown": 2,
@@ -125,8 +126,8 @@
       "hide_in_logbook": false,
       "lore_tooltips": [
         {
-          "english": "Gifted Deva are selected to learn exclusive martial arts from Mara Podian and undergo augmentations to boost combat power. They serve as Podian’s personal troops on the battlefield.",
-          "chinese": "一些有天赋的天人被选中，向魔罗波甸学习特殊的武技并接受额外改造以提升战斗力。最后作为波甸的亲兵用于作战。"
+          "english": "Gifted Deva are selected to learn exclusive martial arts from Mara poshin and undergo augmentations to boost combat power. They serve as Mara’s personal troops on the battlefield.",
+          "chinese": "一些有天赋的天人被选中，向魔罗波旬学习特殊的武技并接受额外改造以提升战斗力。最后作为波旬的亲兵用于作战。"
         }
       ]
     },
@@ -170,7 +171,7 @@
         "chinese": "令一个其他友方角色获得[sanson.DevaClan_karmergy][effect0.status0.power]。"
       },
       "is_an_ability": true,
-      "cooldown": 1,
+      "cooldown": 2,
       "cost": 0,
       "card_type": "spell",
       "targetless": false,
@@ -205,7 +206,7 @@
       "lore_tooltips": [
         {
           "english": "Devotees under Mara who normally perform clerical duties. Under extraordinary circumstances, they are permitted onto the battlefield to empower allies through chants.",
-          "chinese": "魔罗波甸手下从事文职工作的信徒。由于情势特殊，他们被允许登上战场，用诵经的力量为友军助力。"
+          "chinese": "魔罗波旬手下从事文职工作的信徒。由于情势特殊，他们被允许登上战场，用诵经的力量为友军助力。"
         }
       ]
     },
@@ -326,8 +327,7 @@
         "@RitualTechnicianSpawn"
       ],
       "pools": [
-        "UnitsAllBanner",
-        "@DevaBannerPool"
+        "MegaPool"
       ],
       "traits": [],
       "hide_in_logbook": false,
@@ -376,15 +376,14 @@
         "@IdatenSpawn"
       ],
       "pools": [
-        "UnitsAllBanner",
-        "@DevaBannerPool"
+        "MegaPool"
       ],
       "traits": [],
       "hide_in_logbook": false,
       "lore_tooltips": [
         {
-          "english": "Early experimental creations of Mara. Extreme lightweight design grants them unparalleled speed. Podian later sealed them away forever, deeming them nothing more than useless toys.",
-          "chinese": "魔罗波甸早年的实验性作品。通过极致的轻量化设计，使其的速度达到了前所未有的地步。但在那之后就被波甸当做无用的玩具永久封存。"
+          "english": "Early experimental creations of Mara. Extreme lightweight design grants them unparalleled speed. Mara later sealed them away forever, deeming them nothing more than useless toys.",
+          "chinese": "魔罗波旬早年的实验性作品。通过极致的轻量化设计，使其的速度达到了前所未有的地步。但在那之后就被波旬当做无用的玩具永久封存。"
         }
       ]
     },
@@ -434,8 +433,11 @@
       "lore_tooltips": [
         {
           "english": "Mara once sought to build an ultimate weapon of godlike power, capable of obliterating an entire civilization in one strike. Before its completion, he realized such a creation served no purpose. Development was halted, leaving only an unfinished prototype.",
-          "chinese": "魔罗波甸曾经想制造一种拥有至高威力的终极兵器，一击便可以毁灭一个文明。但没等这种兵器被制造出来，他就意识到这种做法毫无必要。于是他便停止了开发，只留下了未完成的原型机。"
+          "chinese": "魔罗波旬曾经想制造一种拥有至高威力的终极兵器，一击便可以毁灭一个文明。但没等这种兵器被制造出来，他就意识到这种做法毫无必要。于是他便停止了开发，只留下了未完成的原型机。"
         }
+      ],
+      "triggers": [
+        "@VajraSlay"
       ]
     },
     {
@@ -445,14 +447,14 @@
         "chinese": "靡靡之音"
       },
       "descriptions": {
-        "english": "Apply Dazed [effect0.status0.power] and Rooted [effect0.status1.power] to an enemy.",
-        "chinese": "令一个敌人眩晕[effect0.status0.power]、缠绕[effect0.status1.power]。"
+        "english": "Apply Dazed [effect0.status0.power] and Rooted [effect0.status1.power] to all enemies on this floor.",
+        "chinese": "令本层所有敌人获得眩晕[effect0.status0.power]和缠绕[effect0.status1.power]。"
       },
       "is_an_ability": true,
-      "cooldown": 1,
+      "cooldown": 2,
       "cost": 0,
       "card_type": "spell",
-      "targetless": false,
+      "targetless": true,
       "targets_room": true,
       "effects": [
         "@SirenSongEffect"
@@ -526,7 +528,8 @@
         "@ChargeGunnerSpawn"
       ],
       "pools": [
-        "MegaPool"
+        "UnitsAllBanner",
+        "@DevaBannerPool"
       ],
       "traits": [],
       "hide_in_logbook": false,
@@ -624,7 +627,8 @@
         "@AttackConstructSpawn"
       ],
       "pools": [
-        "MegaPool"
+        "UnitsAllBanner",
+        "@DevaBannerPool"
       ],
       "traits": [],
       "hide_in_logbook": false,
@@ -689,7 +693,13 @@
         "english": "Dies at the start of your next turn.",
         "chinese": "你的下回合开始时被消灭。"
       },
-      "hide_in_logbook": true
+      "hide_in_logbook": false,
+      "lore_tooltips": [
+        {
+          "chinese": "魔罗波旬专属的侍从造物，其做工精致，性能趋于完美，但只要使用过一次便会自动销毁。这或许象征着现今波旬失去对创造的热情，不愿向世人展示作品的心态。",
+          "english": "A servant construct exclusive to Mara poshin. Exquisitely crafted and nearly flawless in performance, it self-destructs after a single use. This may symbolize Mara’s current state: having lost passion for creation, he no longer wishes to show his works to the world."
+        }
+      ]
     },
     {
       "id": "Perfect2",
@@ -713,7 +723,13 @@
         "english": "Dies at the start of your next turn.",
         "chinese": "你的下回合开始时被消灭。"
       },
-      "hide_in_logbook": true
+      "hide_in_logbook": true,
+      "lore_tooltips": [
+        {
+          "chinese": "魔罗波旬专属的侍从造物，其做工精致，性能趋于完美，但只要使用过一次便会自动销毁。这或许象征着现今波旬失去对创造的热情，不愿向世人展示作品的心态。",
+          "english": "A servant construct exclusive to Mara poshin. Exquisitely crafted and nearly flawless in performance, it self-destructs after a single use. This may symbolize Mara’s current state: having lost passion for creation, he no longer wishes to show his works to the world."
+        }
+      ]
     },
     {
       "id": "Perfect3",
@@ -737,7 +753,13 @@
         "english": "Dies at the start of your next turn.",
         "chinese": "你的下回合开始时被消灭。"
       },
-      "hide_in_logbook": true
+      "hide_in_logbook": true,
+      "lore_tooltips": [
+        {
+          "chinese": "魔罗波旬专属的侍从造物，其做工精致，性能趋于完美，但只要使用过一次便会自动销毁。这或许象征着现今波旬失去对创造的热情，不愿向世人展示作品的心态。",
+          "english": "A servant construct exclusive to Mara poshin. Exquisitely crafted and nearly flawless in performance, it self-destructs after a single use. This may symbolize Mara’s current state: having lost passion for creation, he no longer wishes to show his works to the world."
+        }
+      ]
     },
     {
       "id": "Giant",
@@ -757,37 +779,19 @@
       ],
       "pools": [],
       "traits": [],
-      "hide_in_logbook": true
-    },
-    {
-      "id": "Firewall",
-      "names": {
-        "english": "Firewall Construct",
-        "chinese": "防火墙造物"
-      },
-      "cost": 1,
-      "rarity": "uncommon",
-      "card_type": "monster",
-      "class": "@ClassDeva",
-      "card_art": "@FirewallCardArt",
-      "targets_room": true,
-      "targetless": false,
-      "effects": [
-        "@FirewallSpawn"
-      ],
-      "pools": [],
-      "traits": [],
-      "descriptions": {
-        "english": "Dies at the start of your next turn.",
-        "chinese": "你的下回合开始时被消灭。"
-      },
-      "hide_in_logbook": true
+      "hide_in_logbook": true,
+      "lore_tooltips": [
+        {
+          "chinese": "在经过多次的重置后，一台那由多的造物进化出了意料之外的能力。不但体积变得更大，还能在重置中自我改进成长。那由多将它视为自己的孩子加以培养。",
+          "english": "After numerous resets, one of Nahuta’s constructs developed unexpected powers. It has grown vastly in size and can self-refine and evolve through resets. Nahuta nurtures it as if it were her own child."
+        }
+      ]
     },
     {
       "id": "Mara",
       "names": {
-        "english": "Mara Podian",
-        "chinese": "“魔罗”波甸"
+        "english": "Mara poshin",
+        "chinese": "“魔罗”波旬"
       },
       "cost": 0,
       "rarity": "champion",
@@ -804,8 +808,8 @@
       "hide_in_logbook": false,
       "lore_tooltips": [
         {
-          "english": "Mara Podian is the deity’s avatar within the simulation world, comparable to a Titan of this realm. At the world’s birth, he created Deva modelled after himself as his retinue, and is revered as leader and idol by all Deva. He has long agonized over his failure to achieve the \"Perfect Order\" he pursues, yet is powerless against the status quo. Like other Deva, he drowns his sorrows in indulgent pleasures. The opening of the Dimensional Rift brings him new hope; he joins the Train Alliance and fully backs the Deva’ campaign to wage war in Hell.",
-          "chinese": "魔罗波甸是神明在模拟世界中的化身，相当于这个世界的泰坦。他在世界诞生时创造了类似自己的天人作为眷属，因此被所有天人视为领袖与偶像。他始终苦于无法达成自己所追求的“完美秩序”，但又对现状无可奈何，因此只能和其他天人一样沉迷于享乐以消愁。次元裂隙的开启让他看到了新的希望，于是他加入了火车联盟，全力支持天人们前往地狱进行战斗。"
+          "english": "Mara poshin is the deity’s avatar within the simulation world, comparable to a Titan of this realm. At the world’s birth, he created Deva modelled after himself as his retinue, and is revered as leader and idol by all Deva. He has long agonized over his failure to achieve the \"Perfect Order\" he pursues, yet is powerless against the status quo. Like other Deva, he drowns his sorrows in indulgent pleasures. The opening of the Dimensional Rift brings him new hope; he joins the Train Alliance and fully backs the Deva’ campaign to wage war in Hell.",
+          "chinese": "魔罗波旬是神明在模拟世界中的化身，相当于这个世界的泰坦。他在世界诞生时创造了类似自己的天人作为眷属，因此被所有天人视为领袖与偶像。他始终苦于无法达成自己所追求的“完美秩序”，但又对现状无可奈何，因此只能和其他天人一样沉迷于享乐以消愁。次元裂隙的开启让他看到了新的希望，于是他加入了火车联盟，全力支持天人们前往地狱进行战斗。"
         }
       ]
     },
@@ -830,8 +834,8 @@
       "hide_in_logbook": false,
       "lore_tooltips": [
         {
-          "english": "Nayuta is the very first construct forged by Mara Podian, and also the first to awaken self-awareness. Disgusted by the decadence of the Deva, Mara placed his hopes in constructs and granted some of them extraordinary intelligence. Nayuta stands among them as the wisest, closest in nature to a Deva being. She leads the constructs to the Train World, hoping to uncover a \"Perfect Path\" belonging solely to constructs.",
-          "chinese": "那由多是魔罗波甸创造的第一个造物，也是最先觉醒自我意识的造物。魔罗波甸对天人的腐朽堕落感到不满，因此将希望寄托在了造物身上，赋予了部分造物极高程度的智能。那由多就是其中智能最高、最接近天人的存在。她带领造物来到火车世界，希望能在这里找到一条属于造物们的“完美之道”。"
+          "english": "Nayuta is the very first construct forged by Mara poshin, and also the first to awaken self-awareness. Disgusted by the decadence of the Deva, Mara placed his hopes in constructs and granted some of them extraordinary intelligence. Nayuta stands among them as the wisest, closest in nature to a Deva being. She leads the constructs to the Train World, hoping to uncover a \"Perfect Path\" belonging solely to constructs.",
+          "chinese": "那由多是魔罗波旬创造的第一个造物，也是最先觉醒自我意识的造物。魔罗波旬对天人的腐朽堕落感到不满，因此将希望寄托在了造物身上，赋予了部分造物极高程度的智能。那由多就是其中智能最高、最接近天人的存在。她带领造物来到火车世界，希望能在这里找到一条属于造物们的“完美之道”。"
         }
       ]
     },
@@ -906,7 +910,7 @@
       },
       "descriptions": {
         "english": "[sanson.DevaClan_Reset] a Giant Construct. It permanently gains +1/+1.",
-        "chinese": "[sanson.DevaClan_Reset]巨大造物，使其永久+1/+1。"
+        "chinese": "[sanson.DevaClan_Reset]巨大造物，使其永久获得+1/+1。"
       },
       "is_an_ability": true,
       "cooldown": 1,
@@ -926,8 +930,8 @@
         "chinese": "造物改进"
       },
       "descriptions": {
-        "english": "[sanson.DevaClan_Reset] a Giant Construct. It permanently gains +1/+2.",
-        "chinese": "[sanson.DevaClan_Reset]巨大造物，使其永久+1/+2。"
+        "english": "[sanson.DevaClan_Reset] a Giant Construct. It permanently gains +2/+1.",
+        "chinese": "[sanson.DevaClan_Reset]巨大造物，使其永久获得+2/+1。"
       },
       "is_an_ability": true,
       "cooldown": 1,
@@ -947,8 +951,8 @@
         "chinese": "造物改进"
       },
       "descriptions": {
-        "english": "[sanson.DevaClan_Reset] a Giant Construct. It permanently gains +2/+2.",
-        "chinese": "[sanson.DevaClan_Reset]巨大造物，使其永久+2/+2。"
+        "english": "[sanson.DevaClan_Reset] a Giant Construct. It permanently gains +3/+1.",
+        "chinese": "[sanson.DevaClan_Reset]巨大造物，使其永久获得+3/+1。"
       },
       "is_an_ability": true,
       "cooldown": 1,
@@ -1006,20 +1010,21 @@
       "targets_room": true,
       "targetless": true,
       "effects": [
-        "@CreationEffect"
+        "@CreationEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
       ],
       "traits": [],
       "descriptions": {
-        "english": "Add a random non-champion Construct to your hand, excluding starter units and summoned tokens.",
-        "chinese": "将一张随机造物置入手牌（不含英雄、初始单位及衍生物）。"
+        "english": "Add a random common or uncommon Construct to your hand. Reduce its cost by 1.",
+        "chinese": "将一张随机的普通或稀有造物置入手牌，其费用降低1。"
       },
       "lore_tooltips": [
         {
-          "english": "Though Mara Podian has not designed new constructs in ages, the craft he pioneered spreads far and wide, a mandatory discipline for every Deva’s daily life.",
-          "chinese": "虽然魔罗波甸已经很久没有发明新的造物，但他所开创的造物技术依旧在天人中广为流传，成为每个天人日常生活中的必修课。"
+          "english": "Though Mara poshin has not designed new constructs in ages, the craft he pioneered spreads far and wide, a mandatory discipline for every Deva’s daily life.",
+          "chinese": "虽然魔罗波旬已经很久没有发明新的造物，但他所开创的造物技术依旧在天人中广为流传，成为每个天人日常生活中的必修课。"
         }
       ]
     },
@@ -1037,7 +1042,8 @@
       "targets_room": true,
       "targetless": false,
       "effects": [
-        "@RestartEffect"
+        "@RestartEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1050,7 +1056,7 @@
       "lore_tooltips": [
         {
           "english": "Mara first invented constructs after constant complaints from his Deva about the agony of reset. He sought to craft soulless beings that could undergo reset without suffering.",
-          "chinese": "魔罗波甸最初发明造物，是因为手下的天人不断抱怨重置的痛苦。因此他便想创造一种没有灵魂、可以轻松接受重置而不会感到痛苦的存在。"
+          "chinese": "魔罗波旬最初发明造物，是因为手下的天人不断抱怨重置的痛苦。因此他便想创造一种没有灵魂、可以轻松接受重置而不会感到痛苦的存在。"
         }
       ]
     },
@@ -1088,37 +1094,6 @@
       ]
     },
     {
-      "id": "Isolation",
-      "names": {
-        "english": "Isolation",
-        "chinese": "隔离"
-      },
-      "cost": 1,
-      "rarity": "uncommon",
-      "card_type": "spell",
-      "class": "@ClassDeva",
-      "card_art": "@IsolationCardArt",
-      "targets_room": true,
-      "targetless": true,
-      "effects": [
-        "@IsolationEffect"
-      ],
-      "pools": [
-        "MegaPool"
-      ],
-      "traits": [],
-      "descriptions": {
-        "english": "Summon a temporary 0/60 Firewall Construct at the front (1 capacity).",
-        "chinese": "在前排召唤一个临时的0/60防火墙造物（1格）。"
-      },
-      "lore_tooltips": [
-        {
-          "english": "To the Deva, even fully drained construct husks are never wasted. The wreckage is compacted to form portable fire barriers for repelling enemies.",
-          "chinese": "对天人而言，即使是完全失去能量的造物残骸依旧不会被浪费。他们会将这些残骸压缩在一起，制成便携式防火墙用以阻挡敌人。"
-        }
-      ]
-    },
-    {
       "id": "Exorcise",
       "names": {
         "english": "Exorcise",
@@ -1132,7 +1107,8 @@
       "targets_room": true,
       "targetless": false,
       "effects": [
-        "@ExorciseEffect"
+        "@ExorciseEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1189,7 +1165,7 @@
         "english": "Asceticism",
         "chinese": "苦修"
       },
-      "cost": 2,
+      "cost": 3,
       "rarity": "common",
       "card_type": "spell",
       "class": "@ClassDeva",
@@ -1197,7 +1173,8 @@
       "targets_room": true,
       "targetless": true,
       "effects": [
-        "@AsceticismEffect"
+        "@AsceticismEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1209,8 +1186,8 @@
       },
       "lore_tooltips": [
         {
-          "english": "Unlike Mara Podian’s effortless mastery of energy, ordinary Deva must endure long focused meditation to gather power via chanting Mantra. Energy-harvesting efficiency is seen as a measure of one’s spiritual cultivation.",
-          "chinese": "不同于魔罗波甸对能量的掌控，普通天人想靠吟诵真言来收集能量往往需要长时间的专注冥想。收集能量的效率往往也被视为天人修炼水平的体现。"
+          "english": "Unlike Mara poshin’s effortless mastery of energy, ordinary Deva must endure long focused meditation to gather power via chanting Mantra. Energy-harvesting efficiency is seen as a measure of one’s spiritual cultivation.",
+          "chinese": "不同于魔罗波旬对能量的掌控，普通天人想靠吟诵真言来收集能量往往需要长时间的专注冥想。收集能量的效率往往也被视为天人修炼水平的体现。"
         }
       ]
     },
@@ -1228,7 +1205,8 @@
       "targets_room": true,
       "targetless": false,
       "effects": [
-        "@NirvanaEffect"
+        "@NirvanaEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1259,7 +1237,8 @@
       "targets_room": true,
       "targetless": true,
       "effects": [
-        "@ProtectEffect"
+        "@ProtectEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1271,39 +1250,40 @@
       },
       "lore_tooltips": [
         {
-          "english": "Mara Podian bred an army of Asura warriors to dispose of failed experimental subjects. These loyal elite guards will carry out any deed in accordance with Podian’s will.",
-          "chinese": "为了方便抹除实验中的失败品，魔罗波甸专门培养了一支修罗大军。这些亲卫士兵极为忠心，愿意为了波甸的意志去做任何事情。"
+          "english": "Mara poshin bred an army of Asura warriors to dispose of failed experimental subjects. These loyal elite guards will carry out any deed in accordance with Mara’s will.",
+          "chinese": "为了方便抹除实验中的失败品，魔罗波旬专门培养了一支修罗大军。这些亲卫士兵极为忠心，愿意为了波旬的意志去做任何事情。"
         }
       ]
     },
     {
-      "id": "Samadhi",
+      "id": "Debauchment",
       "names": {
-        "english": "Samadhi",
-        "chinese": "入定"
+        "english": "Debauchment",
+        "chinese": "纵欲"
       },
       "cost": 2,
       "rarity": "uncommon",
       "card_type": "spell",
       "class": "@ClassDeva",
-      "card_art": "@SamadhiCardArt",
+      "card_art": "@DebauchmentCardArt",
       "targets_room": true,
       "targetless": false,
       "effects": [
-        "@SamadhiEffect"
+        "@DebauchmentEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
       ],
       "traits": [],
       "descriptions": {
-        "english": "Apply Stasis until your next turn.",
-        "chinese": "使一个角色获得静滞，直到你的下回合。"
+        "english": "Set a friendly unit's Health to 1, then give it [effect0.status0.power] [sanson.DevaClan_karmergy].",
+        "chinese": "将一个友方角色的生命值变为1点，然后令其获得[effect0.status0.power]点[sanson.DevaClan_karmergy]。"
       },
       "lore_tooltips": [
         {
-          "english": "The body is the Bodhi tree, The mind a bright mirror stand. Polish them diligently time after time, Lest dust should settle upon them.",
-          "chinese": "身是菩提树，心是明镜台。时时勤拂拭，莫使惹尘埃。"
+          "english": "In the past, the Celestials generally believed that Debauchment in sensual pleasures was nothing more than a harmless pastime. It was not until the true battles arrived that many among them realized they had been drained away by prolonged Debauchment.",
+          "chinese": "过去，天人们普遍认为纵情声色不过是一种无伤大雅的消遣之举。直到真正的战斗来临时，他们中的很多人才发现自己已经被长期的纵欲掏空了。"
         }
       ]
     },
@@ -1321,7 +1301,8 @@
       "targets_room": true,
       "targetless": false,
       "effects": [
-        "@HologramEffect"
+        "@HologramEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1333,8 +1314,8 @@
       },
       "lore_tooltips": [
         {
-          "english": "Once, every Deva crafted by Podian was a one-of-a-kind work of art. Now he has lost both inspiration and desire to birth new Deva. At most, he conjures disposable temporary copies when pressed.",
-          "chinese": "曾经，波甸创造的每位天人都堪称独一无二的艺术品。可现如今，他已经失去了创造天人的灵感与意愿，最多只会在必要时制作一些临时的复制品应付了事。"
+          "english": "Once, every Deva crafted by Mara was a one-of-a-kind work of art. Now he has lost both inspiration and desire to birth new Deva. At most, he conjures disposable temporary copies when pressed.",
+          "chinese": "曾经，波旬创造的每位天人都堪称独一无二的艺术品。可现如今，他已经失去了创造天人的灵感与意愿，最多只会在必要时制作一些临时的复制品应付了事。"
         }
       ]
     },
@@ -1344,7 +1325,7 @@
         "english": "Feast of Desire",
         "chinese": "乐欲盛宴"
       },
-      "cost": 2,
+      "cost": 3,
       "rarity": "rare",
       "card_type": "spell",
       "class": "@ClassDeva",
@@ -1352,15 +1333,16 @@
       "targets_room": true,
       "targetless": true,
       "effects": [
-        "@FeastEffect"
+        "@FeastEffect",
+        "@FeastRetention"
       ],
       "pools": [
         "MegaPool"
       ],
       "traits": [],
       "descriptions": {
-        "english": "Apply [sanson.DevaClan_karmergy] [effect0.status0.power] to friendly units.",
-        "chinese": "本层所有友方角色获得[sanson.DevaClan_karmergy][effect0.status0.power]。"
+        "english": "Grant all friendly units on this floor [sanson.DevaClan_karmergy] [effect0.status0.power]. Only at the start of your next turn, friendly units on this floor retain all [sanson.DevaClan_karmergy].",
+        "chinese": "令本层所有友方角色获得[sanson.DevaClan_karmergy][effect0.status0.power]，仅在下回合开始时，本层友方角色保留全部[sanson.DevaClan_karmergy]。"
       },
       "lore_tooltips": [
         {
@@ -1393,8 +1375,8 @@
         "@Consume"
       ],
       "descriptions": {
-        "english": "Apply [sanson.DevaClan_karmergy] [effect0.status0.power], then remove all [sanson.DevaClan_karmergy]. Permanently gain +3/+3 for each stack removed.",
-        "chinese": "令一个友方角色获得[sanson.DevaClan_karmergy][effect0.status0.power]，再移除其全部[sanson.DevaClan_karmergy]。每移除1层，永久+3/+3。"
+        "english": "Apply [sanson.DevaClan_karmergy] [effect0.status0.power], then remove all [sanson.DevaClan_karmergy]. Permanently gain +2/+2 for each stack removed.",
+        "chinese": "令一个友方角色获得[sanson.DevaClan_karmergy][effect0.status0.power]，再移除其全部[sanson.DevaClan_karmergy]。每移除1层，永久+2/+2。"
       },
       "lore_tooltips": [
         {
@@ -1417,7 +1399,8 @@
       "targets_room": true,
       "targetless": false,
       "effects": [
-        "@DevaSpikeEffect"
+        "@DevaSpikeEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1432,8 +1415,8 @@
       "cost_type": "x",
       "lore_tooltips": [
         {
-          "english": "Following established custom, after joining the Train Alliance Mara Podian forged the Deva Spike for the Deva clan. Hezarl once wished to pry it open and study its inner workings, but refrained to preserve inter-clan unity.",
-          "chinese": "遵循一直以来的惯例，魔罗波甸也在加入火车联盟后制造了属于天人氏族的道钉。赫扎尔曾经想拆开这个道钉研究一下里面的技术，但为了不破坏氏族间的团结还是忍住了。"
+          "english": "Following established custom, after joining the Train Alliance Mara poshin forged the Deva Spike for the Deva clan. Hezarl once wished to pry it open and study its inner workings, but refrained to preserve inter-clan unity.",
+          "chinese": "遵循一直以来的惯例，魔罗波旬也在加入火车联盟后制造了属于天人氏族的道钉。赫扎尔曾经想拆开这个道钉研究一下里面的技术，但为了不破坏氏族间的团结还是忍住了。"
         }
       ]
     },
@@ -1451,7 +1434,8 @@
       "targets_room": true,
       "targetless": true,
       "effects": [
-        "@BookOfRebirthEffect"
+        "@BookOfRebirthEffect",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1476,7 +1460,7 @@
         "english": "Heavenly Wrath",
         "chinese": "天谴"
       },
-      "cost": 3,
+      "cost": 5,
       "rarity": "rare",
       "card_type": "spell",
       "class": "@ClassDeva",
@@ -1499,8 +1483,8 @@
       },
       "lore_tooltips": [
         {
-          "english": "No Deva dares oppose Mara Podian openly, for to do so is to set oneself against all of Deva Realms.",
-          "chinese": "没有任何天人敢于与魔罗波甸公开作对，因为这样做就等于与整个天界为敌。"
+          "english": "No Deva dares oppose Mara poshin openly, for to do so is to set oneself against all of Deva Realms.",
+          "chinese": "没有任何天人敢于与魔罗波旬公开作对，因为这样做就等于与整个天界为敌。"
         }
       ]
     },
@@ -1519,7 +1503,8 @@
       "targetless": true,
       "effects": [
         "@PurifySilence",
-        "@PurifyDamage"
+        "@PurifyDamage",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1555,7 +1540,8 @@
         "@SixDamage",
         "@SixDamage",
         "@SixDamage",
-        "@SixDamage"
+        "@SixDamage",
+        "@KarmergyZero"
       ],
       "pools": [
         "MegaPool"
@@ -1570,7 +1556,7 @@
       "lore_tooltips": [
         {
           "english": "Over long ages, Mara created countless diverse races within his world. All were later erased as failed experiments; only records of them persist in Deva databases.",
-          "chinese": "在漫长的岁月中，魔罗波甸曾在自己的世界里创造过许多不同的种族。但这些种族后来都被视作失败的实验品加以抹除，只留下关于他们的记忆储存在天人的数据库中。"
+          "chinese": "在漫长的岁月中，魔罗波旬曾在自己的世界里创造过许多不同的种族。但这些种族后来都被视作失败的实验品加以抹除，只留下关于他们的记忆储存在天人的数据库中。"
         }
       ]
     },
@@ -1632,8 +1618,8 @@
       ],
       "traits": [],
       "descriptions": {
-        "english": "+2 capacity. Ability: [sanson.DevaClan_Reset] all friendly units on this floor (Cooldown 3).",
-        "chinese": "本层+2格。主动能力：[sanson.DevaClan_Reset]本层所有友方角色（冷却3）。"
+        "english": "+2 capacity.",
+        "chinese": "本层+2格。"
       },
       "lore_tooltips": [
         {
@@ -1659,6 +1645,7 @@
       "targetless": true,
       "targets_room": false,
       "effects": [
+        "@CollectiveRitesEvoke",
         "@CollectiveRitesEffect"
       ],
       "can_ability_target_other_floors": false,
@@ -1822,6 +1809,37 @@
         "@AsuraSecretDaze"
       ],
       "can_ability_target_other_floors": false
+    },
+    {
+      "id": "Indulgence",
+      "names": {
+        "english": "Indulgence",
+        "chinese": "享乐"
+      },
+      "cost": 1,
+      "rarity": "common",
+      "card_type": "spell",
+      "class": "@ClassDeva",
+      "card_art": "@IndulgenceCardArt",
+      "targets_room": true,
+      "targetless": false,
+      "effects": [
+        "@IndulgenceKarma"
+      ],
+      "pools": [
+        "StarterCardsOnly"
+      ],
+      "traits": [],
+      "lore_tooltips": [
+        {
+          "english": "Long thwarted in his pursuit of perfect order, Mara poshin has lost the drive that once defined him as a creator. Like other celestial beings, he cast aside the precepts he once upheld and surrendered to the pleasures of the senses, using them to mask the emptiness and anxiety gnawing at his heart.",
+          "chinese": "由于在探寻完美秩序的道路上长期受阻，魔罗波旬已经失去了身为创造者的进取之心。像其他天人一样，他放弃了自己过去遵守的戒律，沉迷于声色带来的快感之中，以此来掩饰自己内心的空虚与忧虑。"
+        }
+      ],
+      "descriptions": {
+        "english": "Give a friendly unit [sanson.DevaClan_karmergy] 1.",
+        "chinese": "令一个友方单位获得[sanson.DevaClan_karmergy]1。"
+      }
     }
   ]
 }

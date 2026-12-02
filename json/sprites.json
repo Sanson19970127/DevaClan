@@ -261,8 +261,8 @@
       "path": "textures/card_art/Protect.png"
     },
     {
-      "id": "SamadhiCardSprite",
-      "path": "textures/card_art/Samadhi.png"
+      "id": "DebauchmentCardSprite",
+      "path": "textures/card_art/Debauchment.png"
     },
     {
       "id": "HologramCardSprite",
@@ -471,6 +471,34 @@
     {
       "id": "AsuraDriveIcon",
       "path": "textures/icons/AsuraDriveIcon.png"
+    },
+    {
+      "id": "NirvanicWrathIcon",
+      "path": "textures/relic_art/NirvanicWrathIcon.png"
+    },
+    {
+      "id": "NirvanicWrathSmallIcon",
+      "path": "textures/relic_art/NirvanicWrathSmallIcon.png"
+    },
+    {
+      "id": "BinaryPrayerBeadsIcon",
+      "path": "textures/relic_art/BinaryPrayerBeadsIcon.png"
+    },
+    {
+      "id": "BinaryPrayerBeadsSmallIcon",
+      "path": "textures/relic_art/BinaryPrayerBeadsSmallIcon.png"
+    },
+    {
+      "id": "IndulgenceCardSprite",
+      "path": "textures/card_art/Indulgence.png"
+    },
+    {
+      "id": "BlissStoneIcon",
+      "path": "textures/relic_art/BlissStoneIcon.png"
+    },
+    {
+      "id": "MindfulnessStoneIcon",
+      "path": "textures/relic_art/MindfulnessStoneIcon.png"
     }
   ]
 }

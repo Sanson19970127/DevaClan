@@ -1,0 +1,12 @@
+{
+  "upgrade_masks": [
+    {
+      "id": "DevaUnitUpgradeMask",
+      "card_type": "monster"
+    },
+    {
+      "id": "MindfulnessMask",
+      "card_type": "monster"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -53,12 +53,12 @@ static class ContentRuntimeRegression
     {
         var files=Directory.GetFiles(jsonRoot,"*.json",SearchOption.AllDirectories)
             .Select(p=>Path.GetRelativePath(jsonRoot,p)).OrderBy(p=>p,StringComparer.Ordinal).ToArray();
-        Check(files.Length==23,"Expected 23 modular JSON files");
+        Check(files.Length==27,"Expected 27 modular JSON files");
         using var fileProvider=new PhysicalFileProvider(Path.GetFullPath(jsonRoot));
         var provider=new MergedJsonConfigurationProvider(new MergedJsonConfigurationSource(fileProvider,false,files));
         using var config=new ConfigurationRoot(new List<IConfigurationProvider>{provider});
-        Check(config.GetSection("cards").GetChildren().Count()==66,"All 66 cards merged");
-        Check(config.GetSection("effects").GetChildren().Count()==90,"All 90 effects merged");
+        Check(config.GetSection("cards").GetChildren().Count()==65,"All 65 cards merged");
+        Check(config.GetSection("effects").GetChildren().Count()==101,"All 101 effects merged");
         var atlas=new PluginAtlas();
         var assembly=Assembly.LoadFrom(Path.Combine(modPath,"DevaClan.dll"));
         atlas.PluginDefinitions.Add(Guid,new PluginDefinition(config){Assembly=assembly});
@@ -66,7 +66,7 @@ static class ContentRuntimeRegression
         var converter=definitions.Single(d=>d["id"]=="ConvertEffect");
         Check(converter["name"]=="CardEffectGainEnergy" && converter["param_int"]=="1","Converter uses native one-Ember effect");
         var feast=config.GetSection("cards").GetChildren().Single(c=>c["id"]=="Feast");
-        Check(feast["cost"]=="2" && feast["rarity"]=="rare","Feast costs 2 while retaining rarity");
+        Check(feast["cost"]=="3" && feast["rarity"]=="rare","Feast retains the supplied 0.3.2 baseline");
         foreach(var definition in definitions)
         {
             var reference=definition.GetSection("name").ParseReference();
@@ -79,7 +79,7 @@ static class ContentRuntimeRegression
         Check(triggerTypes[trigger["trigger"]]==CardTriggerType.OnKill,"Framework resolves on_kill to native OnKill");
         Check(trigger["effects:0"]=="@ExorciseCharge","Slay references the Charge effect");
         var charge=definitions.Single(d=>d["id"]=="ExorciseCharge");
-        Check(charge["param_int"]=="2" && charge["name"]=="@CardEffectGainCharge","Slay effect grants 2 Charge");
+        Check(charge["param_int"]=="1" && charge["name"]=="@CardEffectGainCharge","Slay effect grants 1 Charge");
         var exorcise=config.GetSection("cards").GetChildren().Single(c=>c["id"]=="Exorcise");
         Check(exorcise["triggers:0"]=="@ExorciseSlay","Exorcise references the native trigger");
         var replacements=new Dictionary<string,ReplacementStringData>();
@@ -115,3 +115,4 @@ static class ContentRuntimeRegression
         Check(LocalizationUtil.ReplacePlainBrackets("["+Guid+"_Charge]")=="{["+Guid+"_Charge]}","Game parser wraps keyword token correctly");
     }
 }
+

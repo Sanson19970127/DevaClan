@@ -1,4 +1,4 @@
-param([string]$GameDir = 'D:\SteamLibrary\steamapps\common\Monster Train 2')
+﻿param([string]$GameDir = 'D:\SteamLibrary\steamapps\common\Monster Train 2')
 $ErrorActionPreference = 'Stop'
 try {
     if (!(Test-Path -LiteralPath (Join-Path $GameDir 'MonsterTrain2.exe'))) {
@@ -27,7 +27,7 @@ try {
         Move-Item -LiteralPath $legacy -Destination (Join-Path $backup 'TianRen.Plugin.dll')
     }
     Copy-Item -LiteralPath $source -Destination $pluginsDir -Recurse
-    Write-Host 'Deva Clan 0.2.9 installed. Gameplay bugfix candidate; complete the in-game acceptance checklist.'
+    Write-Host 'Deva Clan 0.4.0 installed. See PATCH-0.4.0.md for retest steps.'
     Write-Host 'Language follows the game setting: English / Simplified Chinese.'
     Write-Host ('Previous versions, if any, are preserved at: '+$backup)
 } catch { Write-Error $_; exit 1 }

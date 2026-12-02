@@ -1,0 +1,16 @@
+{
+  "character_trigger_types": [
+    {
+      "id": "OnReset",
+      "hidden": true,
+      "names": {
+        "english": "Reset",
+        "chinese": "重置"
+      },
+      "descriptions": {
+        "english": "Triggers immediately before a unit is removed and resummoned by Reset.",
+        "chinese": "单位因重置而被移除并重新召唤前触发。"
+      }
+    }
+  ]
+}

@@ -7,8 +7,8 @@
         "@RevengeCharge"
       ],
       "descriptions": {
-        "english": "Gain [effect0.power] [sanson.DevaClan_Charge].",
-        "chinese": "获得[effect0.power]点[sanson.DevaClan_Charge]。"
+        "english": "After this unit takes damage 2 times, gain [effect0.power] [sanson.DevaClan_Charge].",
+        "chinese": "每受到2次伤害，获得[effect0.power]点[sanson.DevaClan_Charge]。"
       }
     },
     {
@@ -202,8 +202,8 @@
         "@NayutaRecreateSummon1Effect"
       ],
       "descriptions": {
-        "english": "Summon Nayuta's Giant Construct directly in front of this unit (20/20, 2 capacity, Trample, Cardless; inherits permanent improvements).",
-        "chinese": "在自身紧邻身前召唤那由多的巨大造物（基础20/20，2格，践踏，无卡牌；继承永久改进）。"
+        "english": "Summon Nayuta's Giant Construct directly in front of this unit.",
+        "chinese": "在自身紧邻身前召唤那由多的巨大造物。"
       }
     },
     {
@@ -213,8 +213,8 @@
         "@NayutaRecreateSummon2Effect"
       ],
       "descriptions": {
-        "english": "Summon Nayuta's Giant Construct directly in front of this unit (20/20, 2 capacity, Trample, Cardless; inherits permanent improvements).",
-        "chinese": "在自身紧邻身前召唤那由多的巨大造物（基础20/20，2格，践踏，无卡牌；继承永久改进）。"
+        "english": "Summon Nayuta's Giant Construct directly in front of this unit.",
+        "chinese": "在自身紧邻身前召唤那由多的巨大造物。"
       }
     },
     {
@@ -224,8 +224,8 @@
         "@NayutaRecreateSummon3Effect"
       ],
       "descriptions": {
-        "english": "Summon Nayuta's Giant Construct directly in front of this unit (20/20, 2 capacity, Trample, Cardless; inherits permanent improvements).",
-        "chinese": "在自身紧邻身前召唤那由多的巨大造物（基础20/20，2格，践踏，无卡牌；继承永久改进）。"
+        "english": "Summon Nayuta's Giant Construct directly in front of this unit.",
+        "chinese": "在自身紧邻身前召唤那由多的巨大造物。"
       }
     },
     {
@@ -240,6 +240,80 @@
       "descriptions": {
         "english": "Gain +[effect0.power] attack.",
         "chinese": "获得+[effect0.power]攻击力。"
+      }
+    },
+    {
+      "id": "SinnerReset",
+      "trigger": "@OnReset",
+      "effects": [
+        "@DoubleResetKarmergy"
+      ],
+      "hide_visual_and_ignore_silence": true,
+      "suppress_notifications": true
+    },
+    {
+      "id": "SoulBackupReset",
+      "trigger": "@OnReset",
+      "effects": [
+        "@PreserveResetStatuses"
+      ],
+      "hide_visual_and_ignore_silence": true,
+      "suppress_notifications": true
+    },
+    {
+      "id": "NayutaSwarmEnchant1",
+      "trigger": {
+        "id": "@AfterSpawnBetterEnchant",
+        "mod_reference": "Conductor"
+      },
+      "effects": [
+        "@NayutaSwarmEnchant1Effect"
+      ],
+      "descriptions": {
+        "english": "Enchant: Friendly Constructs here have +5 attack.",
+        "chinese": "附魔：本层友方造物单位拥有+5攻击力。"
+      }
+    },
+    {
+      "id": "NayutaSwarmEnchant2",
+      "trigger": {
+        "id": "@AfterSpawnBetterEnchant",
+        "mod_reference": "Conductor"
+      },
+      "effects": [
+        "@NayutaSwarmEnchant2Effect",
+        "@NayutaSwarmHaste2Effect"
+      ],
+      "descriptions": {
+        "english": "Enchant: Friendly Constructs here have +10 attack and Quick.",
+        "chinese": "附魔：本层友方造物单位拥有+10攻击力和迅捷。"
+      }
+    },
+    {
+      "id": "NayutaSwarmEnchant3",
+      "trigger": {
+        "id": "@AfterSpawnBetterEnchant",
+        "mod_reference": "Conductor"
+      },
+      "effects": [
+        "@NayutaSwarmEnchant3Effect",
+        "@NayutaSwarmHaste3Effect",
+        "@NayutaSwarmMultistrike3Effect"
+      ],
+      "descriptions": {
+        "english": "Enchant: Friendly Constructs here have +15 attack, Quick and Multistrike 1.",
+        "chinese": "附魔：本层友方造物单位拥有+15攻击力、迅捷和多重攻击1。"
+      }
+    },
+    {
+      "id": "VajraSlay",
+      "trigger": "on_kill",
+      "effects": [
+        "@VajraSlayCooldown"
+      ],
+      "descriptions": {
+        "english": "Slay: Reduce this unit's ability cooldown by 1.",
+        "chinese": "杀戮：本角色的主动能力冷却减少1回合。"
       }
     }
   ]

@@ -7,6 +7,18 @@
     {
       "id": "BlueprintEffect",
       "name": "@RelicEffectBlueprint"
+    },
+    {
+      "id": "BlissStoneEffect",
+      "name": "RelicEffectCardUpgrade",
+      "param_upgrade": "@BlissStoneUpgrade",
+      "param_card_type": "monster"
+    },
+    {
+      "id": "MindfulnessStoneEffect",
+      "name": "RelicEffectCardUpgrade",
+      "param_upgrade": "@MindfulnessStoneUpgrade",
+      "param_card_type": "monster"
     }
   ]
 }

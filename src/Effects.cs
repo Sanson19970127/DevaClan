@@ -1,148 +1,233 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using ShinyShoe;
 
-namespace DevaClan
+namespace DevaClan;
+
+internal static class Effects
 {
-    internal static class Effects
-    {
-        internal static string TemporaryId => Plugin.Guid.ToLowerInvariant() + "_temporary";
-        internal static void CreateConstruct(ICoreGameManagers g, bool ephemeral)
-        {
-            if (g.GetSaveManager().PreviewMode) return;
-            var pool = ContentIds.RandomConstructs;
-            var data = Plugin.Cards[pool[RandomManager.Range(0, pool.Length, RngId.Battle)]];
-            var info = new CardManager.AddCardUpgradingInfo { tempCardUpgrade = true };
-            if (ephemeral) info.upgradeDatas.Add(Plugin.Upgrades["EphemeralUpgrade"]);
-            g.GetCardManager().AddNewCardWithSpecialPlacement(data, CardPile.HandPile, ephemeral, false, 0, 1, info);
-        }
-        internal static IEnumerator Attack(CharacterState c, ICoreGameManagers g, CharacterState enemy = null)
-        {
-            if (c == null || !c.IsAlive || c.IsDestroyed || (enemy != null && (!enemy.IsAlive || enemy.IsDestroyed))) yield break;
-            yield return g.GetCombatManager().RunUnitTurn(c, g.GetMonsterManager(), g.GetHeroManager(), c.GetCurrentRoomIndex(), false,
-                overrideTargets: enemy == null ? null : new List<CharacterState> { enemy }, ignoreAttackPrevention: true);
-            if (!g.GetSaveManager().PreviewMode && c != null && !c.IsDestroyed)
-            {
-                var info = new TargetHelper.AttackInfo();
-                c.GetCurrentRoom()?.AddCharactersToList(info.othersInRoom, Team.Type.Heroes | Team.Type.Monsters);
-                yield return g.GetCombatManager().DoForegroundMoveAnimations(info);
-            }
-        }
-        internal static IEnumerator Damage(CharacterState c, int n, CardEffectParams p, ICoreGameManagers g)
-        {
-            if (c == null || !c.IsAlive || c.IsDestroyed) yield break;
-            yield return g.GetCombatManager().ApplyDamageToTarget(n, c, new CombatManager.ApplyDamageToTargetParameters {
-                playedCard = p.playedCard, selfTarget = p.selfTarget, finalEffectInSequence = true });
-        }
-        internal static IEnumerator Grow(CharacterState c, int attack, int health, ICoreGameManagers g, bool permanent)
-        {
-            var up = new CardUpgradeState();
-            up.Setup(Plugin.Upgrades["StatGrowth"]);
-            up.SetSerializeScalingValues(true);
-            up.SetAttackDamage(attack); up.SetAdditionalHP(health);
-            yield return c.ApplyCardUpgrade(up);
-            var card = c.GetSpawnerCard();
-            if (permanent && card != null && !g.GetSaveManager().PreviewMode) card.GetCardStateModifiers().AddUpgrade(up);
-        }
-        internal static void Standby(CardState card, CharacterState c, ICoreGameManagers g)
-        {
-            if (card == null || c.HasStatusEffect("cardless") || g.GetSaveManager().PreviewMode) return;
-            var cm = g.GetCardManager();
-            cm.RestoreExhaustedOrEatenCard(card);
-            var condition = new RemoveFromStandByCondition(() => cm.CheckMonsterRemoveFromStandByCondition(c));
-            if (cm.IsCardInStandByPile(card)) cm.ChangeStandbyCondition(card, condition);
-            else cm.MoveToStandByPile(card, false, false, condition);
-        }
-        internal static IEnumerator Reset(CharacterState c, CardEffectParams p, ICoreGameManagers g, Action<CharacterState> done = null)
-        {
-            if (c == null || !c.IsAlive || c.IsDestroyed || c.GetTeamType() != Team.Type.Monsters) yield break;
-            TemporaryMemory.Remember(c);
-            bool temporary = TemporaryMemory.Contains(c);
-            var room = c.GetCurrentRoom();
-            int index = c.GetSpawnPoint().GetIndexInRoom();
-            var data = c.GetSourceCharacterData();
-            var card = c.GetSpawnerCard();
-            int karma = c.GetStatusEffectStacks(Plugin.KarmaId);
-            if (Plugin.Is(c, "Sinner")) karma *= 2;
-            bool construct = Plugin.IsConstruct(c);
-            var backup = c.GetEquipment().FirstOrDefault(e => Plugin.Is(e, "SoulBackup"));
-            var positive = new List<CharacterState.StatusEffectStack>();
-            if (backup != null) c.GetStatusEffects(ref positive);
-            var saved = positive.Where(s => s.Count > 0 && s.State.GetDisplayCategory() == StatusEffectData.DisplayCategory.Positive && s.State.GetStatusId() != Plugin.KarmaId)
-                .Select(s => new KeyValuePair<string,int>(s.State.GetStatusId(), s.Count)).ToArray();
-            // Reset is a replacement, even when the target normally revives through Undying.
-            c.RemoveStatusEffect("undying", -1, false);
-            yield return c.Sacrifice(p.playedCard);
-            if (card != null) BattleMemory.Active.Karma[card] = karma;
-            CharacterState replacement = null;
-            yield return g.GetMonsterManager().CreateMonsterState(data, card, room.GetRoomIndex(), n => replacement = n,
-                SpawnMode.SelectedSlot, room.GetMonsterPoint(Math.Min(index, g.GetSaveManager().GetNumSpawnPointsPerFloor(Team.Type.Monsters) - 1)));
-            if (replacement == null) yield break;
-            if (temporary) TemporaryMemory.Mark(replacement);
-            Standby(card, replacement, g);
-            if (card == null && karma > 0) replacement.AddStatusEffect(Plugin.KarmaId, karma, (CharacterState)null, allowModification: false);
-            if (backup != null)
-            {
-                yield return replacement.AddEquipment(backup, g, false);
-                if (!g.GetSaveManager().PreviewMode)
-                {
-                    var cm = g.GetCardManager();
-                    cm.RestoreExhaustedOrEatenCard(backup);
-                    var condition = new RemoveFromStandByCondition(() => replacement.IsAlive && !replacement.IsDestroyed && replacement.GetEquipment().Contains(backup) ? CardPile.KeepInStandBy : CardPile.DiscardPile);
-                    if (cm.IsCardInStandByPile(backup)) cm.ChangeStandbyCondition(backup, condition);
-                    else cm.MoveToStandByPile(backup, false, false, condition);
-                }
-                foreach (var s in saved)
-                {
-                    int add = s.Value - replacement.GetStatusEffectStacks(s.Key);
-                    if (add > 0) replacement.AddStatusEffect(s.Key, add, (CharacterState)null, allowModification: false);
-                }
-            }
-            if (construct && Plugin.Has(g, "PrajnaShield")) replacement.AddStatusEffect("damage shield", 1);
-            done?.Invoke(replacement);
-        }
-        internal static IEnumerator Spawn(string id, RoomState room, CardEffectParams p, ICoreGameManagers g, bool temporary, CharacterState owner = null)
-        {
-            if (room == null || room.GetRemainingSpawnPointCount(Team.Type.Monsters) <= 0) yield break;
-            // Tokens retain an internal state for karma/reset/giant upgrades,
-            // but never enter any card pile. Their native cardless status is
-            // part of CharacterData and is also restored on reconstruction.
-            var card = new CardState();
-            card.Setup(Plugin.Cards[id], g.GetSaveManager());
-            if (id == "Giant" && owner != null)
-            {
-                var ownerCard = owner.GetSpawnerCard();
-                foreach (var u in ownerCard?.GetCardStateModifiers().GetCardUpgrades() ?? new List<CardUpgradeState>())
-                    for (int level = 1; level <= 3; level++)
-                        if (u.GetCardUpgradeDataId() == Plugin.Upgrades["GiantGrowth" + level].GetID())
-                        {
-                            var grow = new CardUpgradeState(); grow.Setup(Plugin.Upgrades["StatGrowth"]);
-                            grow.SetSerializeScalingValues(true);
-                            grow.SetAttackDamage(level == 3 ? 2 : 1); grow.SetAdditionalHP(level == 1 ? 1 : 2);
-                            card.GetCardStateModifiers().AddUpgrade(grow);
-                        }
-                BattleMemory.Active.GiantOwners[card] = ownerCard;
-            }
-            CharacterState spawned = null;
-            // FrontSlot means first EMPTY slot, which can be behind the caster.
-            // SelectedSlot inserts at the occupied slot and shifts its occupant back.
-            var insertion = (id.StartsWith("Perfect", StringComparison.Ordinal) || id == "Giant") && owner != null
-                ? owner.GetSpawnPoint() : id == "Firewall" ? room.GetMonsterPoint(0) : null;
-            yield return g.GetMonsterManager().CreateMonsterState(Plugin.Units[id], card, room.GetRoomIndex(), c => spawned = c,
-                insertion != null ? SpawnMode.SelectedSlot : SpawnMode.FrontSlot, insertion,
-                afterCharacterSetup: c => { if (temporary) TemporaryMemory.Mark(c); });
-            if (spawned != null) Standby(card, spawned, g);
-        }
-    }
+	internal static string TemporaryId => "sanson.DevaClan".ToLowerInvariant() + "_temporary";
 
-    public sealed class StatusEffectTemporary : StatusEffectState
-    {
-        public override void OnStacksAdded(CharacterState c, int n, CharacterState.AddStatusEffectParams p, ICoreGameManagers g)
-        {
-            if (n > 0) TemporaryMemory.Remember(c, true);
-        }
-    }
+	internal static void CreateConstruct(ICoreGameManagers g, bool ephemeral)
+	{
+		if (!g.GetSaveManager().PreviewMode)
+		{
+			string[] randomConstructs = ephemeral ? ContentIds.BlueprintConstructs : ContentIds.RandomConstructs;
+			CardData cardData = Plugin.Cards[randomConstructs[RandomManager.Range(0, randomConstructs.Length, RngId.Battle)]];
+			CardManager.AddCardUpgradingInfo addCardUpgradingInfo = new CardManager.AddCardUpgradingInfo
+			{
+				tempCardUpgrade = true
+			};
+			if (ephemeral)
+			{
+				addCardUpgradingInfo.upgradeDatas.Add(Plugin.Upgrades["EphemeralUpgrade"]);
+			}
+			else
+			{
+				addCardUpgradingInfo.upgradeDatas.Add(Plugin.Upgrades["CreationCostReduction"]);
+			}
+			g.GetCardManager().AddNewCardWithSpecialPlacement(cardData, CardPile.HandPile, ephemeral, permanent: false, 0, 1, addCardUpgradingInfo);
+		}
+	}
 
+	internal static IEnumerator Attack(CharacterState c, ICoreGameManagers g, CharacterState enemy = null)
+	{
+		if (!(c == null) && c.IsAlive && !c.IsDestroyed && (!(enemy != null) || (enemy.IsAlive && !enemy.IsDestroyed)))
+		{
+			yield return g.GetCombatManager().RunUnitTurn(c, g.GetMonsterManager(), g.GetHeroManager(), c.GetCurrentRoomIndex(), allowTheft: false, (enemy == null) ? null : new List<CharacterState> { enemy }, ignoreAttackPrevention: true);
+			if (!g.GetSaveManager().PreviewMode && c != null && !c.IsDestroyed)
+			{
+				TargetHelper.AttackInfo attackInfo = new TargetHelper.AttackInfo();
+				c.GetCurrentRoom()?.AddCharactersToList(attackInfo.othersInRoom, Team.Type.Heroes | Team.Type.Monsters);
+				yield return g.GetCombatManager().DoForegroundMoveAnimations(attackInfo);
+			}
+		}
+	}
+
+	internal static IEnumerator Damage(CharacterState c, int n, CardEffectParams p, ICoreGameManagers g)
+	{
+		if (!(c == null) && c.IsAlive && !c.IsDestroyed)
+		{
+			yield return g.GetCombatManager().ApplyDamageToTarget(n, c, new CombatManager.ApplyDamageToTargetParameters
+			{
+				playedCard = p.playedCard,
+				selfTarget = p.selfTarget,
+				finalEffectInSequence = true
+			});
+		}
+	}
+
+	internal static IEnumerator Grow(CharacterState c, int attack, int health, ICoreGameManagers g, bool permanent)
+	{
+		CardUpgradeState up = new CardUpgradeState();
+		up.Setup(Plugin.Upgrades["StatGrowth"]);
+		up.SetSerializeScalingValues(value: true);
+		up.SetAttackDamage(attack);
+		up.SetAdditionalHP(health);
+		yield return c.ApplyCardUpgrade(up);
+		CardState spawnerCard = c.GetSpawnerCard();
+		if (permanent && spawnerCard != null && !g.GetSaveManager().PreviewMode)
+		{
+			spawnerCard.GetCardStateModifiers().AddUpgrade(up);
+		}
+	}
+
+	internal static void Standby(CardState card, CharacterState c, ICoreGameManagers g)
+	{
+		if (card != null && !c.HasStatusEffect("cardless") && !g.GetSaveManager().PreviewMode)
+		{
+			CardManager cm = g.GetCardManager();
+			cm.RestoreExhaustedOrEatenCard(card);
+			RemoveFromStandByCondition condition = new RemoveFromStandByCondition(() => cm.CheckMonsterRemoveFromStandByCondition(c));
+			if (cm.IsCardInStandByPile(card))
+			{
+				cm.ChangeStandbyCondition(card, condition);
+			}
+			else
+			{
+				cm.MoveToStandByPile(card, wasPlayed: false, wasExhausted: false, condition);
+			}
+		}
+	}
+
+	internal static IEnumerator Reset(CharacterState c, CardEffectParams p, ICoreGameManagers g, Action<CharacterState> done = null)
+	{
+		if (c == null || !c.IsAlive || c.IsDestroyed || c.GetTeamType() != Team.Type.Monsters)
+		{
+			yield break;
+		}
+		TemporaryMemory.Remember(c);
+		bool temporary = TemporaryMemory.Contains(c);
+		RoomState room = c.GetCurrentRoom();
+		int index = c.GetSpawnPoint().GetIndexInRoom();
+		CharacterData data = c.GetSourceCharacterData();
+		CardState card = c.GetSpawnerCard();
+		int karma = c.GetStatusEffectStacks(Plugin.KarmaId);
+		ResetContext reset = new ResetContext(c, karma);
+		ResetLifecycle.Begin(reset);
+		try
+		{
+			// Also detect fused/grafted equipment directly; the Soul Backup trigger
+			// may not survive every equipment-merge representation.
+			reset.PreserveEquipment(g.GetSaveManager());
+			yield return g.GetCombatManager().QueueAndRunTrigger(c, Plugin.ResetTrigger);
+			karma = reset.Karma;
+			bool construct = Plugin.IsConstruct(c);
+			CardState backup = reset.Equipment;
+			KeyValuePair<string, int>[] saved = reset.PositiveStatuses;
+			c.RemoveStatusEffect("undying", -1, allowModification: false);
+			yield return c.Sacrifice(p.playedCard);
+			if (card != null)
+			{
+				BattleMemory.Active.Karma[card] = karma;
+			}
+			CharacterState replacement = null;
+			ResetLifecycle.BeginReplacement();
+			yield return g.GetMonsterManager().CreateMonsterState(data, card, room.GetRoomIndex(), delegate(CharacterState n)
+			{
+				replacement = n;
+			}, SpawnMode.SelectedSlot, room.GetMonsterPoint(Math.Min(index, g.GetSaveManager().GetNumSpawnPointsPerFloor(Team.Type.Monsters) - 1)));
+			if (replacement == null)
+			{
+				yield break;
+			}
+			if (temporary)
+			{
+				TemporaryMemory.Mark(replacement);
+			}
+			Standby(card, replacement, g);
+			if (card == null && karma > 0)
+			{
+				replacement.AddStatusEffect(Plugin.KarmaId, karma, (CharacterState)null, allowModification: false);
+			}
+			if (backup != null)
+			{
+				yield return replacement.AddEquipment(backup, g, grafted: false);
+				if (!g.GetSaveManager().PreviewMode)
+				{
+					CardManager cardManager = g.GetCardManager();
+					cardManager.RestoreExhaustedOrEatenCard(backup);
+					RemoveFromStandByCondition condition = new RemoveFromStandByCondition(() => (!replacement.IsAlive || replacement.IsDestroyed || !replacement.GetEquipment().Contains(backup)) ? CardPile.DiscardPile : CardPile.KeepInStandBy);
+					if (cardManager.IsCardInStandByPile(backup))
+					{
+						cardManager.ChangeStandbyCondition(backup, condition);
+					}
+					else
+					{
+						cardManager.MoveToStandByPile(backup, wasPlayed: false, wasExhausted: false, condition);
+					}
+				}
+				KeyValuePair<string, int>[] array = saved;
+				for (int num = 0; num < array.Length; num++)
+				{
+					KeyValuePair<string, int> keyValuePair = array[num];
+					int num2 = keyValuePair.Value - replacement.GetStatusEffectStacks(keyValuePair.Key);
+					if (num2 > 0)
+					{
+						replacement.AddStatusEffect(keyValuePair.Key, num2, (CharacterState)null, allowModification: false);
+					}
+				}
+			}
+			if (construct && Plugin.Has(g, "PrajnaShield"))
+			{
+				replacement.AddStatusEffect("damage shield", 1);
+			}
+			done?.Invoke(replacement);
+			if (!g.GetSaveManager().PreviewMode)
+			{
+				ResetVisuals.Show(replacement);
+			}
+			yield return BalanceRules.AfterReset(replacement, g);
+		}
+		finally
+		{
+			ResetLifecycle.End(c);
+		}
+	}
+
+	internal static IEnumerator Spawn(string id, RoomState room, CardEffectParams p, ICoreGameManagers g, bool temporary, CharacterState owner = null)
+	{
+		if (room == null || room.GetRemainingSpawnPointCount(Team.Type.Monsters) <= 0)
+		{
+			yield break;
+		}
+		CardState card = new CardState();
+		card.Setup(Plugin.Cards[id], g.GetSaveManager());
+		if (id == "Giant" && owner != null)
+		{
+			CardState spawnerCard = owner.GetSpawnerCard();
+			foreach (CardUpgradeState item in spawnerCard?.GetCardStateModifiers().GetCardUpgrades() ?? new List<CardUpgradeState>())
+			{
+				for (int i = 1; i <= 3; i++)
+				{
+					if (item.GetCardUpgradeDataId() == Plugin.Upgrades["GiantGrowth" + i].GetID())
+					{
+						CardUpgradeState cardUpgradeState = new CardUpgradeState();
+						cardUpgradeState.Setup(Plugin.Upgrades["StatGrowth"]);
+						cardUpgradeState.SetSerializeScalingValues(value: true);
+						cardUpgradeState.SetAttackDamage(i);
+						cardUpgradeState.SetAdditionalHP(1);
+						card.GetCardStateModifiers().AddUpgrade(cardUpgradeState);
+					}
+				}
+			}
+			BattleMemory.Active.GiantOwners[card] = spawnerCard;
+		}
+		CharacterState spawned = null;
+		SpawnPoint spawnPoint = (((id.StartsWith("Perfect", StringComparison.Ordinal) || id == "Giant") && owner != null) ? owner.GetSpawnPoint() : null);
+		yield return g.GetMonsterManager().CreateMonsterState(Plugin.Units[id], card, room.GetRoomIndex(), delegate(CharacterState c)
+		{
+			spawned = c;
+		}, (spawnPoint != null) ? SpawnMode.SelectedSlot : SpawnMode.FrontSlot, spawnPoint, null, recruitedUnit: false, null, null, null, isCardless: false, delegate(CharacterState c)
+		{
+			if (temporary)
+			{
+				TemporaryMemory.Mark(c);
+			}
+		});
+		if (spawned != null)
+		{
+			Standby(card, spawned, g);
+		}
+	}
 }

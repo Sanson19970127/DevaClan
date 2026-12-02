@@ -10,8 +10,13 @@ foreach($t in $mod.MainModule.Types) {
     $patch=@($t.CustomAttributes | Where-Object {$_.AttributeType.FullName -eq 'HarmonyLib.HarmonyPatch'})
     if(!$patch.Count){continue}
     $a=$patch[0].ConstructorArguments
-    $targetType=@($game.MainModule.Types)+@($framework.MainModule.Types) | Where-Object {$_.FullName -eq $a[0].Value.FullName}
-    $methods=@($targetType.Methods | Where-Object {$_.Name -eq $a[1].Value})
+    if($a.Count -eq 0 -and $t.Name -eq 'DevaUpgradeMask') {
+        $targetType=$game.MainModule.Types | Where-Object FullName -eq 'CardUpgradeMaskData'
+        $methods=@($targetType.Methods | Where-Object {$_.Name -eq 'FilterCard' -and $_.HasGenericParameters})
+    } else {
+        $targetType=@($game.MainModule.Types)+@($framework.MainModule.Types) | Where-Object {$_.FullName -eq $a[0].Value.FullName}
+        $methods=@($targetType.Methods | Where-Object {$_.Name -eq $a[1].Value})
+    }
     if ($a.Count -gt 2) {
         $signature = ($a[2].Value | ForEach-Object {$_.Value.FullName}) -join ','
         $methods = @($methods | Where-Object {(($_.Parameters | ForEach-Object {$_.ParameterType.FullName}) -join ',') -eq $signature})

@@ -32,12 +32,7 @@
         "@Deva",
         "SubtypesData_BannerUnit"
       ],
-      "starting_status_effects": [
-        {
-          "status": "sweep",
-          "count": 1
-        }
-      ],
+      "starting_status_effects": [],
       "triggers": [],
       "ability": "@AsuraSlash",
       "hide_in_logbook": false
@@ -131,8 +126,7 @@
       "attack_damage": 0,
       "health": 10,
       "subtypes": [
-        "@Deva",
-        "SubtypesData_BannerUnit"
+        "@Deva"
       ],
       "starting_status_effects": [],
       "triggers": [],
@@ -150,8 +144,7 @@
       "attack_damage": 5,
       "health": 1,
       "subtypes": [
-        "@Construct",
-        "SubtypesData_BannerUnit"
+        "@Construct"
       ],
       "starting_status_effects": [
         {
@@ -160,7 +153,7 @@
         },
         {
           "status": "burst",
-          "count": 4
+          "count": 3
         }
       ],
       "triggers": [],
@@ -175,17 +168,23 @@
       },
       "character_art": "@VajraUnitArt",
       "size": 4,
-      "attack_damage": 120,
+      "attack_damage": 180,
       "health": 60,
       "subtypes": [
         "@Construct",
         "SubtypesData_BannerUnit"
       ],
-      "starting_status_effects": [],
-      "triggers": [],
+      "starting_status_effects": [
+        {
+          "status": "restricted",
+          "count": 1
+        }
+      ],
+      "triggers": [
+        "@VajraSlay"
+      ],
       "ability": "@VajraGlare",
-      "hide_in_logbook": false,
-      "can_attack": false
+      "hide_in_logbook": false
     },
     {
       "id": "Siren",
@@ -214,10 +213,11 @@
       },
       "character_art": "@ChargeGunnerUnitArt",
       "size": 2,
-      "attack_damage": 15,
+      "attack_damage": 20,
       "health": 5,
       "subtypes": [
-        "@Deva"
+        "@Deva",
+        "SubtypesData_BannerUnit"
       ],
       "starting_status_effects": [],
       "triggers": [],
@@ -253,7 +253,8 @@
       "attack_damage": 5,
       "health": 20,
       "subtypes": [
-        "@Construct"
+        "@Construct",
+        "SubtypesData_BannerUnit"
       ],
       "starting_status_effects": [],
       "triggers": [],
@@ -275,7 +276,8 @@
       ],
       "starting_status_effects": [],
       "triggers": [
-        "@SinnerSummon"
+        "@SinnerSummon",
+        "@SinnerReset"
       ],
       "hide_in_logbook": false
     },
@@ -303,7 +305,7 @@
         }
       ],
       "triggers": [],
-      "hide_in_logbook": true
+      "hide_in_logbook": false
     },
     {
       "id": "Perfect2",
@@ -384,36 +386,10 @@
       "hide_in_logbook": true
     },
     {
-      "id": "Firewall",
-      "names": {
-        "english": "Firewall Construct",
-        "chinese": "防火墙造物"
-      },
-      "character_art": "@FirewallUnitArt",
-      "size": 1,
-      "attack_damage": 0,
-      "health": 60,
-      "subtypes": [
-        "@Construct"
-      ],
-      "starting_status_effects": [
-        {
-          "status": "cardless",
-          "count": 1
-        },
-        {
-          "status": "@temporary",
-          "count": 1
-        }
-      ],
-      "triggers": [],
-      "hide_in_logbook": true
-    },
-    {
       "id": "Mara",
       "names": {
-        "english": "Mara Podian",
-        "chinese": "“魔罗”波甸"
+        "english": "Mara poshin",
+        "chinese": "“魔罗”波旬"
       },
       "character_art": "@MaraUnitArt",
       "size": 2,

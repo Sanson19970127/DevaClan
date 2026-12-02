@@ -1,0 +1,12 @@
+{
+  "audio_clips": [
+    {
+      "id": "nayuta_pulse",
+      "path": "audio/nayuta_pulse.ogg"
+    },
+    {
+      "id": "incense_ember",
+      "path": "audio/incense_ember.ogg"
+    }
+  ]
+}

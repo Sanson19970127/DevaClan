@@ -27,7 +27,7 @@
     },
     {
       "id": "AsuraSlashEffect",
-      "name": "@CardEffectImmediateAttack",
+      "name": "@CardEffectSweepingAttack",
       "target_mode": "self",
       "target_team": "monsters",
       "param_int": 0
@@ -42,8 +42,8 @@
     },
     {
       "id": "RevengeCharge",
-      "name": "@CardEffectGainCharge",
-      "target_mode": "room",
+      "name": "@CardEffectGuardCharge",
+      "target_mode": "self",
       "target_team": "monsters",
       "param_int": 1,
       "additional_tooltips": [
@@ -158,23 +158,6 @@
       "param_character": "@Vajra"
     },
     {
-      "id": "SirenSongEffect",
-      "name": "CardEffectAddStatusEffect",
-      "target_mode": "drop_target_character",
-      "target_team": "heroes",
-      "param_int": 0,
-      "param_status_effects": [
-        {
-          "status": "dazed",
-          "count": 1
-        },
-        {
-          "status": "rooted",
-          "count": 1
-        }
-      ]
-    },
-    {
       "id": "SirenSpawn",
       "name": "CardEffectSpawnMonster",
       "target_mode": "room",
@@ -281,14 +264,6 @@
       "param_character": "@Giant"
     },
     {
-      "id": "FirewallSpawn",
-      "name": "CardEffectSpawnMonster",
-      "target_mode": "room",
-      "target_team": "monsters",
-      "param_int": 0,
-      "param_character": "@Firewall"
-    },
-    {
       "id": "MaraSpawn",
       "name": "CardEffectSpawnMonster",
       "target_mode": "room",
@@ -388,7 +363,7 @@
       "name": "@CardEffectGainCharge",
       "target_mode": "room",
       "target_team": "monsters",
-      "param_int": 2,
+      "param_int": 1,
       "additional_tooltips": [
         "@ChargeTip"
       ]
@@ -542,17 +517,10 @@
       ]
     },
     {
-      "id": "IsolationEffect",
-      "name": "@CardEffectFirewallCreation",
-      "target_mode": "room",
-      "target_team": "monsters",
-      "param_int": 0
-    },
-    {
       "id": "ExorciseEffect",
       "name": "CardEffectDamage",
       "target_mode": "drop_target_character",
-      "target_team": "heroes",
+      "target_team": "both",
       "param_int": 10
     },
     {
@@ -588,19 +556,6 @@
       "target_mode": "room",
       "target_team": "monsters",
       "param_int": 0
-    },
-    {
-      "id": "SamadhiEffect",
-      "name": "@CardEffectTurnStasis",
-      "target_mode": "drop_target_character",
-      "target_team": "both",
-      "param_int": 0,
-      "param_status_effects": [
-        {
-          "status": "untouchable",
-          "count": 1
-        }
-      ]
     },
     {
       "id": "HologramEffect",
@@ -785,7 +740,7 @@
       "name": "@CardEffectGainCharge",
       "target_mode": "self",
       "target_team": "monsters",
-      "param_int": 2,
+      "param_int": 1,
       "additional_tooltips": [
         "@ChargeTip"
       ]
@@ -795,7 +750,7 @@
       "name": "@CardEffectConvertKarmergy",
       "target_mode": "drop_target_character",
       "target_team": "monsters",
-      "param_int": 3
+      "param_int": 2
     },
     {
       "id": "HeavenlyWrathAttack",
@@ -812,6 +767,195 @@
       "param_status_effects": [
         {
           "status": "dazed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "DoubleResetKarmergy",
+      "name": "@CardEffectDoubleResetKarmergy",
+      "target_mode": "self",
+      "target_team": "monsters"
+    },
+    {
+      "id": "PreserveResetStatuses",
+      "name": "@CardEffectPreserveResetStatuses",
+      "target_mode": "self",
+      "target_team": "monsters"
+    },
+    {
+      "id": "FeastRetention",
+      "name": "@CardEffectRetainFloorKarmergy",
+      "target_mode": "room",
+      "target_team": "monsters"
+    },
+    {
+      "id": "IndulgenceKarma",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "drop_target_character",
+      "target_team": "monsters",
+      "param_status_effects": [
+        {
+          "status": "@karmergy",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "CollectiveRitesEvoke",
+      "name": "@CardEffectEvokeRoom",
+      "target_mode": "room",
+      "target_team": "monsters",
+      "param_int": 0
+    },
+    {
+      "id": "KarmergyZero",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "room",
+      "target_team": "monsters",
+      "param_status_effects": [
+        {
+          "status": "@karmergy",
+          "count": 0
+        }
+      ]
+    },
+    {
+      "id": "NayutaSwarmEnchant1Effect",
+      "name": {
+        "id": "@CardEffectEnchant",
+        "mod_reference": "Conductor"
+      },
+      "target_mode": "room",
+      "target_team": "monsters",
+      "target_subtype": "@Construct",
+      "param_bool": true,
+      "param_status_effects": [
+        {
+          "status": "@NayutaSwarmAura1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "NayutaSwarmEnchant2Effect",
+      "name": {
+        "id": "@CardEffectEnchant",
+        "mod_reference": "Conductor"
+      },
+      "target_mode": "room",
+      "target_team": "monsters",
+      "target_subtype": "@Construct",
+      "param_bool": true,
+      "param_status_effects": [
+        {
+          "status": "@NayutaSwarmAura2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "NayutaSwarmEnchant3Effect",
+      "name": {
+        "id": "@CardEffectEnchant",
+        "mod_reference": "Conductor"
+      },
+      "target_mode": "room",
+      "target_team": "monsters",
+      "target_subtype": "@Construct",
+      "param_bool": true,
+      "param_status_effects": [
+        {
+          "status": "@NayutaSwarmAura3",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "VajraSlayCooldown",
+      "name": "CardEffectAdjustAbilityCooldown",
+      "target_mode": "self",
+      "target_team": "monsters",
+      "param_int": -1,
+      "param_bool": false
+    },
+    {
+      "id": "NayutaSwarmHaste2Effect",
+      "name": {
+        "id": "@CardEffectEnchant",
+        "mod_reference": "Conductor"
+      },
+      "target_mode": "room",
+      "target_team": "monsters",
+      "target_subtype": "@Construct",
+      "param_bool": true,
+      "param_status_effects": [
+        {
+          "status": "ambush",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "NayutaSwarmHaste3Effect",
+      "name": {
+        "id": "@CardEffectEnchant",
+        "mod_reference": "Conductor"
+      },
+      "target_mode": "room",
+      "target_team": "monsters",
+      "target_subtype": "@Construct",
+      "param_bool": true,
+      "param_status_effects": [
+        {
+          "status": "ambush",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "NayutaSwarmMultistrike3Effect",
+      "name": {
+        "id": "@CardEffectEnchant",
+        "mod_reference": "Conductor"
+      },
+      "target_mode": "room",
+      "target_team": "monsters",
+      "target_subtype": "@Construct",
+      "param_bool": true,
+      "param_status_effects": [
+        {
+          "status": "multistrike",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "DebauchmentEffect",
+      "name": "@CardEffectDebauchment",
+      "target_mode": "drop_target_character",
+      "target_team": "monsters",
+      "param_int": 0,
+      "param_status_effects": [
+        {
+          "status": "@karmergy",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "SirenSongEffect",
+      "name": "@CardEffectSirenSong",
+      "target_mode": "room",
+      "target_team": "heroes",
+      "param_int": 0,
+      "param_status_effects": [
+        {
+          "status": "dazed",
+          "count": 1
+        },
+        {
+          "status": "rooted",
           "count": 1
         }
       ]

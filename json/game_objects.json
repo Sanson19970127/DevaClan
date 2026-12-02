@@ -742,11 +742,11 @@
       }
     },
     {
-      "id": "SamadhiCardArt",
+      "id": "DebauchmentCardArt",
       "type": "card_art",
       "extensions": {
         "card_art": {
-          "sprite": "@SamadhiCardSprite"
+          "sprite": "@DebauchmentCardSprite"
         }
       }
     },
@@ -915,6 +915,15 @@
               "z": 1
             }
           }
+        }
+      }
+    },
+    {
+      "id": "IndulgenceCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@IndulgenceCardSprite"
         }
       }
     }

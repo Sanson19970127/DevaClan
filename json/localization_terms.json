@@ -1,0 +1,32 @@
+{
+  "localization_terms": [
+    {
+      "key": "sanson.DevaClan_BattleMusic_NayutaPulse",
+      "texts": {
+        "english": "Nayuta's Pulse",
+        "chinese": "那由多的脉冲"
+      }
+    },
+    {
+      "key": "sanson.DevaClan_BattleMusic_IncenseEmber",
+      "texts": {
+        "english": "Embers and Incense",
+        "chinese": "薪火与线香"
+      }
+    },
+    {
+      "key": "sanson.DevaClan_KarmaOnCard",
+      "texts": {
+        "english": "Karmergy: {0}",
+        "chinese": "业力：{0}"
+      }
+    },
+    {
+      "key": "sanson.DevaClan_ResetFlash",
+      "texts": {
+        "english": "Reset!",
+        "chinese": "重置！"
+      }
+    }
+  ]
+}

@@ -2,6 +2,9 @@
   "tracked_value_types": [
     {
       "id": "Charge"
+    },
+    {
+      "id": "ConstructSummons"
     }
   ]
 }

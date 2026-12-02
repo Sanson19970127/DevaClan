@@ -46,6 +46,97 @@
         "chinese": "你的下个回合开始时被消灭。"
       },
       "icon": "@TemporaryIcon"
+    },
+    {
+      "id": "retention",
+      "class_name": "@StatusEffectRetention",
+      "names": {
+        "english": "Karmergy Retention",
+        "chinese": "保留业力"
+      },
+      "is_stackable": false,
+      "display_category": "persistent",
+      "icon": "@KarmaIcon",
+      "card_tooltips": {
+        "english": "Retain Karmergy at turn start according to the Liberation path. This neutral effect survives Reset.",
+        "chinese": "根据他化自在路线在回合开始时保留业力。此中性效果不会被重置移除。"
+      },
+      "character_tooltips": {
+        "english": "Retain Karmergy at turn start according to the Liberation path. This neutral effect survives Reset.",
+        "chinese": "根据他化自在路线在回合开始时保留业力。此中性效果不会被重置移除。"
+      }
+    },
+    {
+      "id": "NayutaSwarmAura1",
+      "class_name": "@StatusEffectNayutaSwarmAura",
+      "names": {
+        "english": "Swarm Enchantment",
+        "chinese": "蜂群附魔"
+      },
+      "stackable_names": {
+        "english": "Swarm Enchantment",
+        "chinese": "蜂群附魔"
+      },
+      "card_tooltips": {
+        "english": "Friendly Constructs in Nayuta's room have +5 attack. Cannot stack.",
+        "chinese": "那由多所在层的友方造物获得+5攻击力。不能叠加。"
+      },
+      "character_tooltips": {
+        "english": "+5 attack from Swarm Enchantment. Cannot stack.",
+        "chinese": "蜂群附魔：+5攻击力。不能叠加。"
+      },
+      "is_stackable": false,
+      "display_category": "positive",
+      "param_int": 5,
+      "icon": "@KarmaIcon"
+    },
+    {
+      "id": "NayutaSwarmAura2",
+      "class_name": "@StatusEffectNayutaSwarmAura",
+      "names": {
+        "english": "Swarm Enchantment",
+        "chinese": "蜂群附魔"
+      },
+      "stackable_names": {
+        "english": "Swarm Enchantment",
+        "chinese": "蜂群附魔"
+      },
+      "card_tooltips": {
+        "english": "Friendly Constructs in Nayuta's room have +10 attack. Cannot stack.",
+        "chinese": "那由多所在层的友方造物获得+10攻击力。不能叠加。"
+      },
+      "character_tooltips": {
+        "english": "+10 attack from Swarm Enchantment. Cannot stack.",
+        "chinese": "蜂群附魔：+10攻击力。不能叠加。"
+      },
+      "is_stackable": false,
+      "display_category": "positive",
+      "param_int": 10,
+      "icon": "@KarmaIcon"
+    },
+    {
+      "id": "NayutaSwarmAura3",
+      "class_name": "@StatusEffectNayutaSwarmAura",
+      "names": {
+        "english": "Swarm Enchantment",
+        "chinese": "蜂群附魔"
+      },
+      "stackable_names": {
+        "english": "Swarm Enchantment",
+        "chinese": "蜂群附魔"
+      },
+      "card_tooltips": {
+        "english": "Friendly Constructs in Nayuta's room have +15 attack. Cannot stack.",
+        "chinese": "那由多所在层的友方造物获得+15攻击力。不能叠加。"
+      },
+      "character_tooltips": {
+        "english": "+15 attack from Swarm Enchantment. Cannot stack.",
+        "chinese": "蜂群附魔：+15攻击力。不能叠加。"
+      },
+      "is_stackable": false,
+      "display_category": "positive",
+      "param_int": 15,
+      "icon": "@KarmaIcon"
     }
   ]
 }

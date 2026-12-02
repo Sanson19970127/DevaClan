@@ -129,12 +129,33 @@ static class CombatRegression
         Check(!new DevaClan.CardEffectIdatenRecall().CanPlayWhenHandFull,"Idaten needs hand space");
         // The preview guard is also asserted in source: the idaten branch checks
         // SaveManager.PreviewMode before ReturnUnitCardToHand, which is Unity-only.
-        string effectsSource=File.ReadAllText(Path.Combine(root,"..","..","..","src","AttackEffects.cs"));
-        Check(effectsSource.Contains("!g.GetSaveManager().PreviewMode") && effectsSource.Contains("!cm.GetHand().Contains(card)"),"Idaten recall is preview-safe and duplicate-safe");
+        string effectsSource=File.ReadAllText(Path.Combine(root,"..","..","..","src","CardEffectIdatenRecall.cs"));
+        Check(effectsSource.Contains("g.GetSaveManager().PreviewMode ||") && effectsSource.Contains("!cm.GetHand().Contains(card)"),"Idaten recall is preview-safe and duplicate-safe");
         Check(!effectsSource.Contains("haste"),"Idaten must not grant the enemy-only haste trait");
         RebirthAndBowl();
         RefactorContracts();
         FeedbackRegressions();
+        Balance032();
+    }
+    static void Balance032()
+    {
+        Call("BattleMemory","Clear");
+        var memoryType=mod.GetType("DevaClan.BattleMemory");
+        Func<object> active=()=>memoryType.GetProperty("Active",Fields).GetValue(null);
+        Set(active(),"PendingRecyclerCharge",3);
+        Set(active(),"AbilitiesThisTurn",2);
+        Set(active(),"PrayerWheelDrawnThisTurn",false);
+        Call("BattleMemory","BeginPreview");
+        Check((int)Get(active(),"PendingRecyclerCharge")==3,"preview copies pending recycler payout");
+        Set(active(),"PendingRecyclerCharge",8);
+        Set(active(),"PrayerWheelDrawnThisTurn",true);
+        Call("BattleMemory","EndPreview");
+        Check((int)Get(active(),"PendingRecyclerCharge")==3,"preview deaths do not create real next-turn Charge");
+        Check(!(bool)Get(active(),"PrayerWheelDrawnThisTurn"),"preview draw does not consume actual once-per-turn draw");
+        Call("BattleMemory","Clear");
+        Check((int)Get(active(),"PendingRecyclerCharge")==0,"next battle clears pending payout");
+        var juice=new CardTraitJuice();
+        Check(juice.GetModifiedStatusEffectStacks(new StatusEffectStackData{statusId="karmergy",count=5})==10,"native Double Stack turns rebirth's 5 into 10");
     }
     static void RefactorContracts()
     {
@@ -206,8 +227,13 @@ static class CombatRegression
         foreach(var flag in new[]{"isOuterTrainBoss","isMiniboss","isTrueFinalBoss","isCompanionBoss"})
         {
             Set(enemy,flag,true);destroy=new object[]{enemy,true};Call("AsuraArenaNoRoomDestruction","Postfix",destroy);
-            Check((bool)destroy[1],"preserves native floor destruction for "+flag);Set(enemy,flag,false);
+            Check(!(bool)destroy[1],"arena upgrade never lets boss destroy floor: "+flag);Set(enemy,flag,false);
         }
+        var nativeBoss=Unit(Card("native-boss"),0,Team.Type.Heroes);
+        Set(nativeBoss,"isOuterTrainBoss",true);
+        var nativeData=Inert<CharacterData>();Set(nativeData,"startingStatusEffects",new[]{new StatusEffectStackData{statusId="relentless",count=1}});Set(nativeBoss,"characterData",nativeData);
+        destroy=new object[]{nativeBoss,true};Call("AsuraArenaNoRoomDestruction","Postfix",destroy);
+        Check((bool)destroy[1],"native boss relentless still destroys its own floor");
         var source=Inert<CharacterData>();Set(source,"startingStatusEffects",new[]{new StatusEffectStackData{statusId="relentless",count=1}});
         Set(enemy,"characterData",source);
         Check(!(bool)Call("AsuraArenaFilter","ArenaRelentlessOnly",enemy),"preserves innate relentless on non-boss enemies");

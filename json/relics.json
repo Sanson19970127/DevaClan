@@ -76,8 +76,8 @@
         "chinese": "充能回收器"
       },
       "descriptions": {
-        "english": "When a friendly Construct dies, gain 1 [sanson.DevaClan_Charge].",
-        "chinese": "友方造物死亡后，获得1点[sanson.DevaClan_Charge]。"
+        "english": "After a friendly Construct dies, gain 1 [sanson.DevaClan_Charge] at the start of your next turn.",
+        "chinese": "在一个友方造物死亡后，下回合开始时获得1点[sanson.DevaClan_Charge]。"
       },
       "icon": "@ChargeRecyclerIcon",
       "icon_small": "@ChargeRecyclerSmallIcon",
@@ -178,8 +178,8 @@
         "chinese": "全息转经筒"
       },
       "descriptions": {
-        "english": "After every 3 friendly unit abilities activated, draw 1 card.",
-        "chinese": "友方单位每使用3次主动能力，抽1张牌。"
+        "english": "Once per turn, after friendly units use 3 abilities, draw 1 card.",
+        "chinese": "每回合一次，在友方角色累计使用3次主动能力后，抽1张牌。"
       },
       "icon": "@PrayerWheelIcon",
       "icon_small": "@PrayerWheelSmallIcon",
@@ -235,40 +235,6 @@
         {
           "english": "A dedicated protective module engineered by Nayuta for constructs, shielding them from harm during reset procedures.",
           "chinese": "那由多为造物开发了一种专用的保护模块，能防止造物在重置过程中受到伤害"
-        }
-      ]
-    },
-    {
-      "id": "SyncMatrix",
-      "type": "collectable",
-      "names": {
-        "english": "Synchronization Matrix",
-        "chinese": "同步矩阵"
-      },
-      "descriptions": {
-        "english": "Evoke triggers an additional time.",
-        "chinese": "营造额外生效一次。"
-      },
-      "icon": "@SyncMatrixIcon",
-      "icon_small": "@SyncMatrixSmallIcon",
-      "relic_effects": [
-        "@Marker"
-      ],
-      "extensions": [
-        {
-          "collectable": {
-            "class": "@ClassDeva",
-            "pools": [
-              "MegaRelicPool"
-            ],
-            "rarity": "uncommon"
-          }
-        }
-      ],
-      "lore_tooltips": [
-        {
-          "english": "A portable battlefield server that drastically improves coordination between allied units.",
-          "chinese": "一台战场上使用的便捷式服务器，能大幅提升友军单位之间的协作效率"
         }
       ]
     },
@@ -335,10 +301,134 @@
       ],
       "lore_tooltips": [
         {
-          "english": "Seals bestowed by Mara Podian upon his Asura warriors. Merely gazing upon them stirs deep-seated bloodlust for battle.",
-          "chinese": "魔罗波甸赐予修罗战士们的印章，只要凝视它就会激起内心深处的战斗欲望"
+          "english": "Seals bestowed by Mara poshin upon his Asura warriors. Merely gazing upon them stirs deep-seated bloodlust for battle.",
+          "chinese": "魔罗波旬赐予修罗战士们的印章，只要凝视它就会激起内心深处的战斗欲望"
         }
       ]
+    },
+    {
+      "id": "NirvanicWrath",
+      "type": "collectable",
+      "names": {
+        "english": "Nirvanic Wrath",
+        "chinese": "涅槃之怒"
+      },
+      "descriptions": {
+        "english": "After a friendly unit is [sanson.DevaClan_Reset], it immediately attacks.",
+        "chinese": "在一个友方角色被[sanson.DevaClan_Reset]后，令其立即发起攻击。"
+      },
+      "icon": "@NirvanicWrathIcon",
+      "icon_small": "@NirvanicWrathSmallIcon",
+      "relic_effects": [
+        "@Marker"
+      ],
+      "extensions": [
+        {
+          "collectable": {
+            "class": "@ClassDeva",
+            "pools": [
+              "MegaRelicPool"
+            ],
+            "rarity": "uncommon"
+          }
+        }
+      ],
+      "lore_tooltips": [
+        {
+          "chinese": "传说有曾一位极为英勇的修罗战士，在保护魔罗波旬的战斗中身受重伤，又因未及救治而永久身亡。为纪念他的功绩，波旬将其战刃熔铸为黄金莲花，作为圣物加以供奉。",
+          "english": "Legend tells of an exceptionally valiant Asura warrior who sustained grievous wounds while defending Mara poshin and perished permanently before aid could reach him. To commemorate his deeds, Mara forged his battle-blade into a golden lotus and enshrined it as a sacred relic."
+        }
+      ]
+    },
+    {
+      "id": "BinaryPrayerBeads",
+      "type": "collectable",
+      "names": {
+        "english": "Binary Prayer Beads",
+        "chinese": "二进制念珠"
+      },
+      "descriptions": {
+        "english": "After you summon a Construct, grant it +2 attack for each Construct you have summoned this battle (including this one).",
+        "chinese": "在你召唤一个造物后，你在本场对战中每召唤过一次造物（包括本次），便令其获得+2攻击力。"
+      },
+      "icon": "@BinaryPrayerBeadsIcon",
+      "icon_small": "@BinaryPrayerBeadsSmallIcon",
+      "relic_effects": [
+        "@Marker"
+      ],
+      "extensions": [
+        {
+          "collectable": {
+            "class": "@ClassDeva",
+            "pools": [
+              "MegaRelicPool"
+            ],
+            "rarity": "uncommon"
+          }
+        }
+      ],
+      "lore_tooltips": [
+        {
+          "chinese": "那由多发明了一种新式算法，能让造物根据战场的形势实时更新作战策略。它将这种算法储存在特殊的计算念珠中，以便在战斗中随时调用。",
+          "english": "Nahuta devised a new algorithm that allows constructs to update battle tactics in real time according to battlefield conditions. She stores this algorithm within special computational prayer beads for instant access during combat."
+        }
+      ]
+    },
+    {
+      "id": "BlissStone",
+      "type": "enhancer",
+      "names": {
+        "english": "Bliss Stone",
+        "chinese": "极乐石"
+      },
+      "icon": "@BlissStoneIcon",
+      "icon_small": "@BlissStoneIcon",
+      "relic_effects": [
+        "@BlissStoneEffect"
+      ],
+      "extensions": [
+        {
+          "enhancer": {
+            "class": "@ClassDeva",
+            "pools": [
+              "UnitUpgradePoolCommon"
+            ],
+            "rarity": "common"
+          }
+        }
+      ],
+      "descriptions": {
+        "english": "Summon: Gain Karmergy 2.",
+        "chinese": "获得“召唤：获得业力2”。"
+      }
+    },
+    {
+      "id": "MindfulnessStone",
+      "type": "enhancer",
+      "names": {
+        "english": "Mindfulness Stone",
+        "chinese": "正念石"
+      },
+      "icon": "@MindfulnessStoneIcon",
+      "icon_small": "@MindfulnessStoneIcon",
+      "relic_effects": [
+        "@MindfulnessStoneEffect"
+      ],
+      "extensions": [
+        {
+          "enhancer": {
+            "class": "@ClassDeva",
+            "pools": [
+              "UnitUpgradePoolRare"
+            ],
+            "rarity": "rare"
+          }
+        }
+      ],
+      "descriptions": {
+        "english": "Ability cooldown -1, minimum 1. Requires an ability with cooldown 2 or greater.",
+        "chinese": "主动能力冷却减少1回合，最低为1。仅限拥有主动能力且冷却至少为2的单位。"
+      }
     }
   ]
 }

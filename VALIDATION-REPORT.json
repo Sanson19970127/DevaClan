@@ -1,101 +1,95 @@
 {
-  "build": "0.2.9",
-  "compiler": "C# 4.11 / .NET 8 SDK 8.0.425",
-  "compilation": "passed",
+  "version": "0.4.0",
+  "date": "2026-11-26",
+  "build": {
+    "passed": true
+  },
   "schema_and_content": {
     "passed": true,
     "errors": [],
     "counts": {
       "additional_tooltips": 3,
+      "audio_clips": 2,
       "card_pools": 1,
       "card_triggers": 1,
-      "cards": 66,
-      "character_triggers": 19,
-      "characters": 21,
+      "cards": 65,
+      "character_trigger_types": 1,
+      "character_triggers": 25,
+      "characters": 20,
       "class_card_styles": 1,
       "classes": 1,
-      "effects": 90,
-      "game_objects": 71,
+      "effects": 101,
+      "game_objects": 72,
       "huds": 1,
+      "localization_terms": 4,
       "map_nodes": 1,
-      "relic_effects": 2,
-      "relics": 10,
+      "relic_effects": 4,
+      "relics": 13,
       "replacement_texts": 2,
       "rewards": 1,
       "room_modifiers": 2,
-      "sprites": 118,
-      "status_effects": 2,
+      "sprites": 125,
+      "status_effects": 6,
       "subtypes": 2,
-      "tracked_value_types": 1,
+      "tracked_value_types": 2,
       "traits": 4,
-      "upgrades": 30
+      "upgrade_masks": 2,
+      "upgrades": 33
     }
   },
-  "game_patch_metadata": {
+  "combat_managed": {
     "passed": true,
-    "targets": 28
+    "checks": 136
   },
-  "combat_regression": {
+  "content_runtime": {
     "passed": true,
-    "checks": 130,
-    "method": "Installed managed game objects with inert Unity handles; includes source guards. Not a Unity playtest."
+    "checks": 316
   },
-  "ui_state_regression": {
+  "localization": {
     "passed": true,
-    "method": "Managed regression verifies clickable Charge-ready states retain cooldown and render with native cooldown state; silenced, deployment, unaffordable and ready states remain distinct. Actual Unity tint, layout and interaction not playtested."
+    "checks": 113
   },
-  "localization_regression": {
+  "patch_metadata": {
     "passed": true,
-    "checks": 113,
-    "method": "Real installed game/Trainworks assemblies; includes custom keyword and card trigger terms."
+    "targets": 42
   },
-  "content_runtime_regression": {
-    "passed": true,
-    "checks": 288,
-    "method": "Installed framework JSON merger, class-name resolver, effect construction, native trigger enum/reference checks and game keyword parser. Full pipeline finalization needs Unity/Mono and was not executed."
-  },
-  "construct_content_checks": {
-    "passed": true,
-    "random_pool_size": 6,
-    "cardless_variants": 5,
-    "starter_remains_card": true
-  },
-  "runtime": {
+  "unity_playtest": {
     "executed": false,
-    "reason": "No Unity playtest or full undo replay was executed for this bugfix candidate. See BUGFIX-NOTES.md for evidence, limitations and acceptance checklist."
+    "prior_version_verified": "0.3.8 user-verified both battle tracks; 0.3.9 features not independently playtested",
+    "pending_scope": [
+      "0.4.0 framework 0.8.0/0.6.0 runtime",
+      "0.4.0 Asura boss-room, Siren both debuffs, Debauchment"
+    ]
   },
-  "validation_logs": {
-    "build.ps1": "Microsoft(R) Visual C# 编译器 版本 4.11.0-3.25569.22 (3fb752d4)\r\n版权所有(C) Microsoft Corporation。保留所有权利。\r\n\r\n",
-    "test-combat.ps1": "Microsoft(R) Visual C# 编译器 版本 4.11.0-3.25569.22 (3fb752d4)\r\n版权所有(C) Microsoft Corporation。保留所有权利。\r\n\r\nwarning CS1701: 假定“System.Memory”使用的程序集引用“netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51”与“netstandard”的标识“netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51”匹配，您可能需要提供运行时策略\r\nPASS: 130 combat managed regression checks (not Unity playtesting).\r\n",
-    "validate-patches.ps1": "PASS: 28 Harmony targets, named arguments, injected fields and coroutine return signatures match the installed game.\r\n",
-    "test-localization.ps1": "Microsoft(R) Visual C# 编译器 版本 4.11.0-3.25569.22 (3fb752d4)\r\n版权所有(C) Microsoft Corporation。保留所有权利。\r\n\r\nPASS: 113 localization regression checks using installed game and Trainworks assemblies.\r\n",
-    "test-content-runtime.ps1": "Microsoft(R) Visual C# 编译器 版本 4.11.0-3.25569.22 (3fb752d4)\r\n版权所有(C) Microsoft Corporation。保留所有权利。\r\n\r\nwarning CS1701: 假定“Microsoft.Extensions.FileProviders.Physical”使用的程序集引用“netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51”与“netstandard”的标识“netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51”匹配，您可能需要提供运行时策略\r\nwarning CS1701: 假定“Microsoft.Extensions.Configuration”使用的程序集引用“netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51”与“netstandard”的标识“netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51”匹配，您可能需要提供运行时策略\r\nwarning CS1701: 假定“Microsoft.Extensions.Configuration.Abstractions”使用的程序集引用“netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51”与“netstandard”的标识“netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51”匹配，您可能需要提供运行时策略\r\nPASS: 288 content runtime checks using installed framework and game assemblies.\r\n"
-  },
-  "content_files_sha256": {
-    "additional_tooltips.json": "0065a85d8ebdeaf998a3ade15c7660de62749e427ada4ba0b7f6762333a693cf",
-    "card_pools.json": "b4e42b737eb75d81f4c0343d8b9fdcadd3a68b54d1d233be9d01de8a177721ba",
-    "card_triggers.json": "d3df57aabacd463dc198cb168895fb35a4b2ff795e6372b2836c47747c9a5ad6",
-    "cards.json": "2aeade676ec974331b54fc729f0e7f788668312370f1db964f9aa3d69006cb75",
-    "character_triggers.json": "baf22f0689b0389ec16355238a0a84c7bbc3985ff7b033e7bf3e067fd2592ee8",
-    "characters.json": "55e18ae4b54469cbaecdd027aebde7b81062af817be23d259ef49fbbf0657414",
-    "class_card_styles.json": "2d219895b829743c55490082fd66e371d7e94c170d636cb724ec02a5db048402",
-    "classes.json": "01835d02c74f2de13e5cae82e89c57c585b8055e8fbfb3d2737b071c635623e2",
-    "effects.json": "ad54fdeb9ca8ae176e9c327f07b462175c18da73504a52d3778e8fe0e0ef1eaa",
-    "game_objects.json": "70474f2f185dd62dc4bcfa443b9d3823b9bbeda6edecf0dbfe20474f9793f9f3",
-    "huds.json": "7b526296eff41691b3cdbbe178a10986b0edc9dd52fd27ac434d3efe90e15b06",
-    "map_nodes.json": "9cd9adf08bef8ac221386d5ab1c9f4f72fff24c125784ce20d2afe562ac756c3",
-    "relic_effects.json": "d11ad4c81582a5a14ebcd7c6665f947457486979d3def12b1dd8d7f2b083e0b0",
-    "relics.json": "38ebc4685400fc747d1b156e647535bbb007893b2e216db2b2dee711350dd06e",
-    "replacement_texts.json": "975c827362430de56ab1f6729e4e1904ee2b240ae501a96795831d1f46ef5b95",
-    "rewards.json": "8bd2db0c8b4ce3725ab59a03a852f4d475643b1c512a8bc79948d49af742d208",
-    "room_modifiers.json": "20058412a1bd587f372cbfc2cb2547ed7497e6f8ea9d85693ea87c3e74e0e034",
-    "sprites.json": "6e6741f79e769eb6358b2289829da6a5d6d400e9e3c57109d7b173751f2ef5dd",
-    "status_effects.json": "cdac6f785d8a806d4f1207b0ba53d77301c08742edee04dc4b3a45e3ce22886a",
-    "subtypes.json": "36ebfaad8cfbdbc4a62df79bde888b9b0ecab8351ec82711b1dc5ffdd6272b4f",
-    "tracked_value_types.json": "7416b931d0cb06bc316250522e1b4229c047b6fae1586de179877afba7d59353",
-    "traits.json": "db977582e7dd48da82a7fc854bcd16fa66dda153b7dd09973f48579713b7763a",
-    "upgrades.json": "ab79febe4852f2f2d9712086af0ef2bd93df44f90bc5573ed20b7ccf2568ae3c"
-  },
-  "content_sha256": "4f8abb38ccb54e8afc838609948a11806461ec7108b6c857c04ff113c680d500",
-  "assembly_sha256": "d22bfe0c6557c4225fd94ec005111d64ebced0de6081fdc01b7ce22aedbc39da"
+  "deferred": [],
+  "fingerprints": {
+    "bin/Release/netstandard2.1/DevaClan.dll": "7f46190dc25e74fe929b661b1f38faf53f3d89ab1790f499fbfe1bf051714b3b",
+    "json/additional_tooltips.json": "9386c175ea22ffb02959151e2cac5a41eb711332815a441544bc3c89692dfc2b",
+    "json/audio_clips.json": "80f0aaf99b89e6d48e20078273b02153d7b79d135eb92e919dde497a08be1830",
+    "json/card_pools.json": "5b6bbb493d068bdb9b94d37e32f42bbb4f03d2288a09a5198b5a3682b9e84160",
+    "json/card_triggers.json": "07803344a76250078f4ba491b46991e1bc716bcc26a923e218f59f2cfea932b3",
+    "json/cards.json": "137b130fe06308a017c2c668cf936ecdc7d58adeb09c18779cda7d5c69c17779",
+    "json/character_trigger_types.json": "072aff35b713bd92f8dca28ba4bf593890ad7e6d5624a0c3891b07387b9a68ce",
+    "json/character_triggers.json": "dbc884b829c5f08746d6e52429f6ed4d0c59a57c0fca6714b26ad40a15f291f8",
+    "json/characters.json": "258bff28055957b689bd154aabdba9e1629fd564d6d22090591715e1daf4de49",
+    "json/class_card_styles.json": "f85f3d32e09eb09d362710e8ee645b5ac409b0604f2ec89eee8abe0b4524f28a",
+    "json/classes.json": "e42268479e3a7361635ce7232913dc09b4d3a428bbcaaf18dad72e4b6c0cc4db",
+    "json/effects.json": "0da0539ec9d96c463321067f145a5ae1285af7037f198b0bb2bc2e4419ac38b5",
+    "json/game_objects.json": "9ca3b1f7b1d4a9f0211c9e8377038e1d56d4e7ef1e15b02b7816af190b296cae",
+    "json/huds.json": "e2420f0e9618481e3b12effe4f90eb00201a2e648586f4611ff68f46fdfbd0c3",
+    "json/localization_terms.json": "6e942e2d9f98b2d6d8c82c8c2835aa61d8378d38c46961e77fb267a2305b4b35",
+    "json/map_nodes.json": "cc89e05e1d082f6fb345b01d0c75302dc67e00b790960c1fa155fd51cad3166a",
+    "json/relic_effects.json": "5c1f4ea73eae9b204440805e00635483b5fb845e293187ace89315a756942d2e",
+    "json/relics.json": "9376fb2bd01dbb618c33c8b5c52ac56dfd1e8155efd626cb5f8ba4eb5ab2cae3",
+    "json/replacement_texts.json": "d3e85507e7bdae4ed0606093711ceb6032c6809ced70ba6632b5798f7f4647c9",
+    "json/rewards.json": "02a1549f26b4c946607545a382c7ed3b42ad750254e60e15ceef206715fdd735",
+    "json/room_modifiers.json": "01d72094f800c9deba13f9c056a2f7f13721baccb99a599f4e87a5db4e144a02",
+    "json/sprites.json": "b61650361605fdca92d3cd49944bf299ca3a4f6356850942c8408c44d7f55a33",
+    "json/status_effects.json": "d4f303635b54ed4f27a06c70a276ecf610d35291eb98eaa36dfd8e30d8cbbd4d",
+    "json/subtypes.json": "788a773d2339cd2941d0fd9519dbde89d175de1580bb2885cb46baded45047c5",
+    "json/tracked_value_types.json": "cf98535b52ef0195ab21cb9b879c02a660d066fc8d165f96e50dbef3b66ce869",
+    "json/traits.json": "e93dd7f222fb5840de370ea635a519cc3002851cea5a1ce0cdc7961c3fda79e6",
+    "json/upgrade_masks.json": "f47e6557072eb9bbdcd24e0a24a9d358c9dc5182855efdb5c266e534c316c0ad",
+    "json/upgrades.json": "7449d1003241cf20b96dca7826386929dec3b0291e2bc608dd41cb220f66c9b4"
+  }
 }

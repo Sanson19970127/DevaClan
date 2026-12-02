@@ -1,64 +1,262 @@
-# 天人氏族 / Deva Clan — 0.2.9 BUG 修复候选版
+# 天人氏族 · Deva Clan
 
-作者：sanson。适用于《怪物火车2》，中英文随游戏语言切换。
+**为《怪物火车 2》带来一个融合赛博科技与佛教意象的全新氏族。**
 
-基于已通过玩家测试的0.2.8代码重构版，处理社区反馈第二部分及重构测试新增问题。本版自动检查已完成，仍需在游戏内按清单验证。
+储存充能，连续发动主动能力；重置躯体，串联死亡与重置；驾驭业力，与逐渐觉醒的机械造物一同寻找“完美秩序”。
 
-## 本次修改
+作者：**sanson** ｜ 当前版本：**0.4.0 · 测试版** ｜ 语言：**简体中文 / English**
 
-- 薪火转换器恢复目标选择，保持每次获得1点余烬，禁止预览额外增加余烬。
-- 单位和建筑主动能力支持消耗充能提前使用，包括原版建筑和禅修舱室。
-- 可支付充能的能力显示原版冷却图标、剩余冷却数字与青色提示，保留点击资格。
-- 充能HUD在撤销回合后读取实际资源；业力记忆和六道减费按卡牌实例隔离。
-- 蓝图生成的韦陀恢复同一张卡后调用原版回手。
-- 魔罗解放路线读取英雄卡升级，恢复保留业力的判断。
-- 修罗场授予普通敌人的不懈不再赋予拆层权限；保留首领和天生不懈单位的原版行为。
-- 三昧收集停滞词条；停滞/不懈缺少卡牌提示时复用原版单位提示。
-- 乐欲盛宴费用由3点下调为2点
+*English introduction follows the Chinese section.*
 
-详见 `BUGFIX-NOTES.md`；实际检查结果及日志见 `VALIDATION-REPORT.json`。0.2.8结构改动记录保留在 `REFACTOR-NOTES.md`。
+## 模组内容
 
-## 安装
+| 内容 | 数量 |
+| --- | --- |
+| 全新氏族 | 1 个：天人 |
+| 英雄 | 2 位 |
+| 英雄升级路线 | 6 条，每位英雄 3 条，每条 3 级 |
+| 常规卡牌 | 40 张：13 张单位、20 张法术、3 张房间、3 张装备 |
+| 氏族遗物 | 13 件 |
 
-1. 退出游戏，完整解压Windows ZIP，运行 `Install.cmd`。
-2. 默认游戏目录 `D:\SteamLibrary\steamapps\common\Monster Train 2`，找不到时输入目录。
-3. 安装器把旧DevaClan目录和旧TianRen DLL移至 `BepInEx/DevaClan-backups/时间戳/`，然后安装新包。
-4. 启动游戏检查 `BepInEx/LogOutput.log` 中版本0.2.9、`missing registrations=0` 及中文检查结果。
+卡牌数量包含 2 张初始卡，不含英雄卡、主动能力及无卡牌的衍生造物。另有完美造物、那由多的巨大造物等衍生单位。
 
-**手动安装必须先移走整个旧DevaClan目录，再放入新版。不能合并文件夹保留旧 `json/content.json`，不能只替换DLL。** 回退同样恢复整个旧目录。
+模组支持**简体中文与英文**，包含氏族、卡牌、英雄、关键词、遗物及趣闻文本。
 
-需要BepInEx 5、Trainworks Reloaded 0.7.20、Conductor 0.5.10。本包不附带依赖或游戏程序集。本次交付仅生成候选包，没有自动安装至游戏。
+## 0.4.0 更新
 
-## 内容与维护
+### 前置框架
 
-两名英雄、六条路线/十八个英雄升级定义，合计66个卡牌/能力定义、21个单位定义、10个遗物。充能、重置、营造、业力、造物仍是核心机制。
+- Trainworks Reloaded：**0.8.0**
+- Conductor：**0.6.0**
 
-- 数值与双语：编辑 `json/cards.json`、`characters.json`、`effects.json`、`upgrades.json` 等对应文件。
-- 关键词：`json/replacement_texts.json`，状态自身词条见 `status_effects.json`。
-- 美术：依据 `ART-REPLACEMENT.csv` 与《独立图标替换清单.md》替换同名PNG，保留尺寸和透明通道。
-- 核心机制：使用源码包，参阅 `BUILD.md`。
+### 平衡调整
 
-不要在模组JSON目录保留旧副本；加载器读取全部JSON，备份应放在模组目录之外。
+- 苦修：2 → **3 费**。
+- 真言：0 → **1 费**。
+- 魔罗·阿修罗 II：**+10 攻击力、多重攻击 1**；杀戮充能 2 → **1**。
 
-请用新开局测试撤销回合。本版不保证重放旧版已经发生状态失配的战斗。
+### BUG 修复
 
-## 版权说明
+- 修罗场不再让飞行 BOSS/楼层 BOSS 提前进入持续战斗或拆层；普通非 BOSS 敌人仍正常获得不懈。
+- 妙音歌姬的主动能力现在同时施加**眩晕 1 和缠绕 1**，不再随机二选一。
+- 重置关键词描述改为“触发死亡效果，但不触发召唤效果”。
 
-本项目**源代码使用 MIT 许可证**。
-项目内第三方美术、资源素材保留原作者版权，**不适用MIT协议**，使用这些素材请遵守原作者声明。
+### 新卡：纵欲 / Debauchment
 
-本MOD代码及大部分美术素材均由AI生成，部分图标素材来自game-icons.net
+- **2 费稀有法术（蓝卡）**。
+- 将一个友方角色的生命值变为 1，然后令其获得 **4 层业力**。
+- 替换原卡“入定”。
 
-代码生成：GPT6Astra
+### 保留内容
 
-美术：Midjourney/Nano Banana2/Seedream 5.0 pro
+- 两首氏族战斗曲《那由多的脉冲》《薪火与线香》仍会进入普通战斗随机池。
+- 业力卡面显示、重置青色闪光与文字提示继续保留。
 
-Mighty force icon by [Delapouite](https://delapouite.com/) under [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/)
+## 测试版声明
 
-Cogsplosion icon by [Lorc](https://lorcblog.blogspot.com/) under [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/)
+本模组目前仍处于测试阶段，**不代表最终成品**。卡牌平衡、机制表现、美术和文本均可能在后续版本中调整，也可能存在尚未发现的错误或兼容性问题。欢迎试玩并反馈！
 
-## English
+本模组的原创图片和代码均由 **AI 生成**；部分 UI 使用了 **game-icons.net** 提供的免费素材，相关素材版权归各自作者所有。
 
-Version 0.2.9 is a gameplay bugfix candidate based on 0.2.8. It addresses charge-paid unit/building abilities, converter targeting, undo-sensitive memory/UI, blueprint recall, Mara retention, native status tooltips and Asura Arena floor destruction. Automated managed checks passed; Unity gameplay and full undo replay still require testing. Existing art, balance and content IDs are preserved.
+## 安装与前置模组
 
-Close the game, extract the Windows package and run Install.cmd. For manual installation, move the entire old DevaClan folder aside before copying the new one. Never retain old json/content.json alongside new files. Test undo in a new run. See BUGFIX-NOTES.md and VALIDATION-REPORT.json for scope and verification limits.
+### 推荐安装方式
+
+1. 在支持《怪物火车 2》的 Thunderstore 模组管理器中选择游戏，并创建或选择一个配置。
+2. 搜索并安装 **DevaClan**，同时安装下方列出的前置依赖。
+3. 从模组管理器的 **Start modded / 启动模组游戏** 入口启动游戏。
+4. 在氏族选择界面选择“天人”，开启新的一局。
+
+### 前置依赖
+
+| 前置模组 | 版本 |
+| --- | --- |
+| BepInExPack | 5.4.2100 |
+| Trainworks Reloaded | 0.8.0 |
+| Conductor | 0.6.0 |
+
+### 手动安装
+
+1. 关闭游戏，按照各前置模组的说明完成安装。
+2. 解压本模组的 Thunderstore ZIP，将 `plugins/DevaClan` 文件夹复制到游戏目录的 `BepInEx/plugins/` 下。
+3. 确认最终路径为 `BepInEx/plugins/DevaClan/DevaClan.dll`，且同一文件夹中包含完整的 `json` 和 `textures` 文件夹。
+4. 启动游戏并新开一局。
+
+更新旧版本时，请先备份并移走原来的 `DevaClan` 文件夹，再放入新版完整文件夹，避免残留旧数据。测试版之间的旧存档兼容性暂不保证。
+
+## 来自模拟世界的天人
+
+天人生活在一个由神明模拟出的世界中。这个世界最初被创造出来，是为了探索某种“完美秩序”。高度发达的科技赋予了天人近乎永恒的生命，却也让他们的文明陷入停滞：当生存不再是难题，漫长的岁月便被无尽的享乐填满。
+
+他们掌握了从分子层面重塑躯体的“重置”技术。肉体可以修复，灵魂承受的痛苦却难以抹去。为此，天人的领袖“魔罗”波旬创造了由 AI 驱动的机械生命体——**造物**，让它们承担劳作，并承受一次次重置。
+
+然而，一部分造物逐渐觉醒了自我意识。它们开始质疑创造者的怠惰，并试图寻找属于自己的道路。
+
+火车一行与生命之母的战斗撕开了次元裂隙。天人和造物由此来到《怪物火车》的世界，加入了火车联盟。有人将战争视为新鲜的消遣，有人寻找重建秩序的契机，也有人希望在这里学会如何真正地活着。
+
+## 特色机制
+
+### 充能 · Charge
+
+一种在**单场战斗中储存、供己方共享**的额外资源。当单位主动能力处于冷却中时，你可以消耗等于其**剩余冷却回合数**的充能，再次发动该能力。
+
+例如，某个能力还需冷却 2 回合，就需要 2 点充能才能提前使用；充能不足时无法发动。合理安排充能获取与消耗，就能在一个回合内连续行动。
+
+### 重置 · Reset
+
+**消灭一个友方单位，再在原位置重新召唤它。**
+
+重置会触发死亡相关效果，但不会触发召唤效果，并清除临时增益与减益，但会保留业力。它既能用于重整战场，也能与死亡和重置专属效果组成连锁。
+
+### 业力 · Karmergy
+
+每层业力提供 **+10 攻击 / +10 生命**。默认在你的回合开始时失去，但**死亡、回手和重置不会直接使其消失**。
+
+利用业力创造当回合的爆发，再通过特定英雄路线与卡牌保留或转化它，是天人的重要玩法之一。
+
+### 营造 · Evoke
+
+当**本层单位的主动能力被发动**时，带有营造的单位会触发对应效果。本模组还支持由本层房间主动能力触发营造。
+
+营造来自前置模组 **Conductor**。在天人的体系中，它能将一次能力发动转化为额外攻击、属性增长或其他收益，与充能形成连续行动的组合。
+
+### 造物 · Construct
+
+天人创造的机械生命体，也是模组中的特殊亚种族。围绕造物，你可以组织召唤、牺牲、重置和强化的循环，搭配专属卡牌与遗物，构建自己的机械军团。
+
+## 两位英雄
+
+### “魔罗”波旬 · Mara poshin
+
+模拟世界中神明的化身，天人的创造者与领袖。波旬拥有操纵能量、创造生命的力量，却始终无法实现他追求的完美秩序。
+
+他的三条升级路线分别围绕**造物召唤、业力积累与直接进攻**展开：
+
+- **造物主 / Creator**：通过“完美创造”在身前召唤临时的完美造物。
+- **他化自在 / Liberation**：通过营造获得业力，并帮助本层友方保留业力。
+- **阿修罗 / Asura**：以多重攻击斩杀敌人，通过杀戮获取充能。
+
+### “初号机”那由多 · Nayuta, Unit Zero
+
+波旬创造的第一个造物，也是最早觉醒自我意识的造物。她带领造物登上火车，希望找到属于它们的“完美之道”。
+
+她的三条升级路线分别围绕**连锁攻击、群体强化与造物成长**展开：
+
+- **伺服器 / Server**：以营造触发立即攻击，配合多重攻击形成持续攻势。
+- **蜂群攻势 / Swarm Assault**：提高本层友方攻击力，并为友方造物提供附魔。
+- **再创造 / Recreation**：召唤那由多的巨大造物，并通过重置和永久强化培养核心战力。
+
+## 错误反馈与交流
+
+请添加作者 **QQ：3089185015**，反馈错误、平衡建议或游玩体验。
+
+报告问题时，如果方便，请附上模组版本、使用的其他模组、问题发生的步骤，以及截图或 `BepInEx/LogOutput.log` 日志。
+
+---
+
+# Deva Clan — English
+
+**A new clan for Monster Train 2, blending cybernetic technology with Buddhist imagery.**
+
+Store Charge to activate abilities repeatedly, Reset bodies to chain death effects, and harness Karmergy alongside a growing army of self-aware Constructs.
+
+**Author:** sanson · **Version:** 0.4.0 Beta · **Languages:** Simplified Chinese and English
+
+## What's Included
+
+- **1 new clan** and **2 champions**.
+- **6 champion upgrade paths**, with 3 paths per champion and 3 tiers per path.
+- **40 regular cards:** 13 units, 20 spells, 3 room cards and 3 equipment cards.
+- **13 clan artifacts**, plus summoned Constructs and custom mechanics.
+
+The card count includes the two starter cards and excludes champions, active abilities and cardless summoned units. Chinese and English text is provided for the clan, champions, cards, keywords, artifacts and lore.
+
+## 0.4.0 Changes
+
+### Frameworks
+
+- Trainworks Reloaded: **0.8.0**
+- Conductor: **0.6.0**
+
+### Balance
+
+- Asceticism: 2 → **3 cost**.
+- Mantra: 0 → **1 cost**.
+- Mara Asura II: **+10 attack and Multistrike 1**; Slay Charge 2 → **1**.
+
+### Bug Fixes
+
+- Asura Arena no longer makes flying or floor bosses enter relentless combat or destroy the floor early. Non-boss enemies still receive Relentless normally.
+- Melodic Siren now applies **Dazed 1 and Rooted 1** together, instead of choosing one at random.
+- The Reset keyword now says it triggers death effects, but not summon effects.
+
+### New Card: Debauchment
+
+- **2-cost rare spell (blue)**.
+- Set a friendly unit's Health to 1, then give it **4 Karmergy**.
+- Replaces the old card Samadhi.
+
+### Retained
+
+- The two clan battle tracks, *Nayuta's Pulse* and *Embers and Incense*, remain in the normal battle music rotation.
+- The Karmergy count on returned unit cards and the cyan Reset flash/notice remain.
+
+## Beta Notice
+
+This mod is still in testing and **does not represent the final product**. Balance, mechanics, artwork and text may change, and bugs or compatibility issues may remain. Feedback is welcome!
+
+The mod's original artwork and code were generated using **AI**. Some UI assets use free resources from **game-icons.net**; those assets belong to their respective creators.
+
+## Installation
+
+Use a Thunderstore mod manager that supports **Monster Train 2**. Select the game and a profile, install **DevaClan** with its dependencies, then launch using **Start modded**. Choose Deva and begin a new run.
+
+Dependencies declared by this release:
+
+| Dependency | Version |
+| --- | --- |
+| BepInExPack | 5.4.2100 |
+| Trainworks Reloaded | 0.8.0 |
+| Conductor | 0.6.0 |
+
+For manual installation, close the game and install the dependencies according to their instructions. Extract the Thunderstore package and copy `plugins/DevaClan` into the game's `BepInEx/plugins/` folder. The final location should be `BepInEx/plugins/DevaClan/DevaClan.dll`, with the complete `json` and `textures` folders beside it.
+
+When updating, back up and move the old DevaClan folder out before installing the new one. Save compatibility between beta versions is not guaranteed.
+
+## A Civilization Beyond the Rift
+
+The Deva inhabit a world simulated by a deity in search of a perfect order. Their technology grants near-eternal life, but their civilization has stagnated, trading purpose for endless pleasure. Reset technology repairs their bodies, yet leaves wounds upon the soul.
+
+Their creator, Mara poshin, built AI-driven mechanical lifeforms called Constructs to bear this burden. Some eventually awakened to self-awareness and began searching for a future beyond their creators' complacency.
+
+When the train's battle with the Mother of All opened a rift between dimensions, both Deva and Constructs entered the world of Monster Train. Some joined the alliance for entertainment, others to pursue knowledge—or a new vision of perfection.
+
+## Core Mechanics
+
+- **Charge:** A shared resource stored for the current battle. Spend Charge equal to a unit ability's remaining cooldown to activate it early. An ability with 2 turns remaining costs 2 Charge; insufficient Charge prevents activation.
+- **Reset:** Kill a friendly unit and resummon it in the same position. This triggers death effects but not summon effects, and clears temporary buffs and debuffs while retaining Karmergy.
+- **Karmergy:** Each stack grants **+10 attack and +10 health**. It normally expires at the start of your turn, but survives death, returning to hand and Reset. Certain effects let you retain or convert it.
+- **Evoke:** A trigger supplied by **Conductor**, activated when a unit ability is used on the same floor. Deva Clan also supports room abilities triggering Evoke on that floor.
+- **Construct:** An artificial-life subtype with dedicated summon, sacrifice, Reset and enhancement synergies.
+
+## Champions
+
+### Mara poshin
+
+The creator and leader of the Deva. His paths focus on **Construct summoning, Karmergy accumulation and direct attacks**:
+
+- **Creator:** summon temporary Perfect Constructs in front of him.
+- **Liberation:** gain Karmergy through Evoke and help allies retain it.
+- **Asura:** kill enemies with Multistrike and gain Charge through Slay.
+
+### Nayuta, Unit Zero
+
+The first Construct created by Mara poshin, and the first to awaken. Her paths focus on **chained attacks, team enhancement and Construct growth**:
+
+- **Server:** trigger immediate attacks through Evoke and chain them with Multistrike.
+- **Swarm Assault:** increase friendly attack and enchant friendly Constructs.
+- **Recreation:** summon Nayuta's Giant Construct and improve it through Reset and permanent upgrades.
+
+## Feedback
+
+Please contact the author on **QQ: 3089185015** with bug reports, balance suggestions or gameplay feedback. Include the mod version, other installed mods, reproduction steps, and screenshots or `BepInEx/LogOutput.log` when possible.
