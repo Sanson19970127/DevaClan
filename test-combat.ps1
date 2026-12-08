@@ -1,4 +1,4 @@
-param([string]$GameDir = 'D:\SteamLibrary\steamapps\common\Monster Train 2', [string]$DotnetDir = "$PSScriptRoot/../dotnet")
+param([string]$GameDir = 'D:\SteamLibrary\steamapps\common\Monster Train 2', [string]$DotnetDir = "$PSScriptRoot/../../dotnet")
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'csc-host.ps1')
 $buildDir = Join-Path $PSScriptRoot 'bin/Release/netstandard2.1'

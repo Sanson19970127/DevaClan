@@ -1,16 +1,16 @@
-﻿# 源码构建与验证
+# 源码构建与验证
 
-需要《怪物火车2》、BepInEx 5、Trainworks Reloaded 0.8.0、Conductor 0.6.0 与 .NET 8 SDK。
+需要《怪物火车2》、BepInEx 5、Trainworks Reloaded 0.8.2、Conductor 0.6.1 与 .NET 8 SDK。
 
 ```powershell
 ./build.ps1 -GameDir "D:/SteamLibrary/steamapps/common/Monster Train 2" -DotnetDir "含 sdk/Roslyn 与 packs/NETStandard.Library.Ref 的 .NET 8 目录"
 ```
 
-`-DotnetDir` 指向的目录里必须有 `dotnet.exe`、`sdk/<版本>/Roslyn/bincore/csc.dll` 与 `packs/NETStandard.Library.Ref/<版本>/ref/netstandard2.1/*.dll`；脚本默认的 `../dotnet` 是相对工程目录的，换机器时务必显式传参。
+`-DotnetDir` 指向的目录里必须有 `dotnet.exe`、`sdk/<版本>/Roslyn/bincore/csc.dll` 与 `packs/NETStandard.Library.Ref/<版本>/ref/netstandard2.1/*.dll`；脚本默认的 `../../dotnet` 是工程目录上两级的便携 SDK（本机即 `D:\game\火车\dotnet`），换机器时务必显式传参。
 
 DLL 输出到 `bin/Release/netstandard2.1/DevaClan.dll`。效果类按独立文件组织；早期那种合并大文件已废弃，不要再混回 src。
 
-验证脚本：`validate.py`、`validate-patches.ps1`、`test-combat.ps1`、`test-localization.ps1`、`test-content-runtime.ps1`。`validate.py` 现在使用工程内的 `schema-0.8.0.json`；PowerShell 测试可传入 GameDir / DotnetDir。
+验证脚本：`validate.py`、`validate-patches.ps1`、`test-combat.ps1`、`test-localization.ps1`、`test-content-runtime.ps1`。`validate.py` 现在使用工程内的 `schema-0.8.2.json`；PowerShell 测试可传入 GameDir / DotnetDir。
 
 `package.py` 使用现有 `VALIDATION-REPORT.json` 的通过结果和文件校验值打包。先运行 `validate.py`、三个 PowerShell 回归和 `validate-patches.ps1`，再运行 `make_report.py` 生成报告；之后若 DLL 或 JSON 再变化，需重新编译/验证/生成报告。输出 Windows、Thunderstore、源码 ZIP 及 SHA256 清单到上级目录，可用 `--output` 指定其他目录。已有 Thunderstore-ready 目录会先重命名备份。
 
