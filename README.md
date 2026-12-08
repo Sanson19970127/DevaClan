@@ -4,7 +4,7 @@
 
 储存充能，连续发动主动能力；重置躯体，串联死亡与重置；驾驭业力，与逐渐觉醒的机械造物一同寻找“完美秩序”。
 
-作者：**sanson** ｜ 当前版本：**0.4.0 · 测试版** ｜ 语言：**简体中文 / English**
+作者：**sanson** ｜ 当前版本：**0.5.0 · 测试版** ｜ 语言：**简体中文 / English**
 
 *English introduction follows the Chinese section.*
 
@@ -22,12 +22,36 @@
 
 模组支持**简体中文与英文**，包含氏族、卡牌、英雄、关键词、遗物及趣闻文本。
 
-## 0.4.0 更新
+## 0.5.0 更新
+
+### 圣战模式 · 单位精华
+
+- 为 14 张可上牌单位各登记一份**手写精华**，走 Conductor 的 `essences` 段。玩家在同一配置里装 `DivineWar` 与 `DivineWar_Conductor_Adapter` 后，在圣战神庙献祭天人单位就能带走对应机制；不装圣战则完全不受影响（本模组**不依赖**圣战或适配包）。
+- 精华形态分两类：数值/关键词（如 `sweep`、`piercing`、`burst`），以及**直接替换接收者主动能力**（诵经、蛛丝牵引、韦驮天之速、金刚怒目、靡靡之音）——后者是刻意的设计，有些单位的存在意义就是它的能力。
+- 设计说明与字段约束见 `docs/DivineWar-Essence.md`。
+
+### 新增状态与引擎改动
+
+- 新增状态「业力全留」（`essenceRetention`）。`TurnStart` 增加逐单位判定：带此状态的单位在回合开始时保留**全部**业力，不再按本层「他化自在」等级/盛宴楼层折算。该状态目前只由沉湎罪人的精华授予。
+
+### 发版说明
+
+- 本版包含 DLL 改动（新状态类 + `TurnStart` 判定），**必须整包更新**，不能只替换 JSON，否则会因找不到状态类而报错。
+- 前置框架不变：Trainworks Reloaded **0.8.2**、Conductor **0.6.1**。
+
+## 0.4.1 更新
 
 ### 前置框架
 
-- Trainworks Reloaded：**0.8.0**
-- Conductor：**0.6.0**
+- Trainworks Reloaded：**0.8.2**
+- Conductor：**0.6.1**
+
+### 本版重点
+
+- 使用 Conductor 0.6.1 的原生 Evoke，不再自定义修改 Evoke 触发器；房间主动能力现在由框架直接触发营造。
+- 修复真言、苦修、纵欲等法术打双层石后不生效的问题；其他可双层法术同步检查。
+- 灵魂备份：2 → **1 费**，属性 20/20 → **10/10**。
+- 清理业力/临时造物的关键词说明中的异常富文本代码；守卫造物不再重复显示“复仇”文字。
 
 ### 平衡调整
 
@@ -72,8 +96,8 @@
 | 前置模组 | 版本 |
 | --- | --- |
 | BepInExPack | 5.4.2100 |
-| Trainworks Reloaded | 0.8.0 |
-| Conductor | 0.6.0 |
+| Trainworks Reloaded | 0.8.2 |
+| Conductor | 0.6.1 |
 
 ### 手动安装
 
@@ -124,6 +148,16 @@
 
 天人创造的机械生命体，也是模组中的特殊亚种族。围绕造物，你可以组织召唤、牺牲、重置和强化的循环，搭配专属卡牌与遗物，构建自己的机械军团。
 
+## 与圣战模式（DivineWar）兼容
+
+本氏族 14 张可上牌单位（含初始单位「那由多的造物」）都登记了**手写精华**。同时安装 `DivineWar` 与 `DivineWar_Conductor_Adapter` 后，在圣战神庙献祭天人单位，带走的就不是圣战按属性临时折算的数值，而是下面那张表里的机制。
+
+接入只用到 JSON（Conductor 的 `essences` 段）：本模组**不依赖**圣战，也不依赖适配包，没装圣战时一切照旧。
+
+- 精华设计与接入说明：`docs/DivineWar-Essence.md`
+- 实现：`json/essences.json`（精华、升级、效果、触发器都在一个文件里，不改动既有内容文件）
+- 校验：`validate.py` 会拦下圣战无法重建的升级字段（如 `remove_upgrades`）
+
 ## 两位英雄
 
 ### “魔罗”波旬 · Mara poshin
@@ -160,7 +194,7 @@
 
 Store Charge to activate abilities repeatedly, Reset bodies to chain death effects, and harness Karmergy alongside a growing army of self-aware Constructs.
 
-**Author:** sanson · **Version:** 0.4.0 Beta · **Languages:** Simplified Chinese and English
+**Author:** sanson · **Version:** 0.5.0 Beta · **Languages:** Simplified Chinese and English
 
 ## What's Included
 
@@ -171,12 +205,29 @@ Store Charge to activate abilities repeatedly, Reset bodies to chain death effec
 
 The card count includes the two starter cards and excludes champions, active abilities and cardless summoned units. Chinese and English text is provided for the clan, champions, cards, keywords, artifacts and lore.
 
-## 0.4.0 Changes
+## 0.5.0 Changes
+
+### Divine War essences
+
+- Every one of the 14 playable units now registers a **hand-authored essence** through Conductor's `essences` section. With `DivineWar` and `DivineWar_Conductor_Adapter` installed, sacrificing a Deva unit at the Divine Temple carries real mechanics instead of Divine War's stat-only fallback. Neither mod is a dependency here.
+- Two kinds of essences: stats/keywords (`sweep`, `piercing`, `burst`) and **ability replacement** (Chant, Silk Pull, Idaten's Speed, Vajra Glare, Siren Song). The latter is deliberate: some units only exist for their ability.
+- Design notes and field constraints: `docs/DivineWar-Essence.md`.
+
+### New status and engine change
+
+- New status `essenceRetention` ("Karmergy Kept"). `TurnStart` now checks it per unit: a unit carrying it keeps **all** Karmergy at turn start instead of the floor-wide Liberation/Feast ratio. Currently granted only by the Indulgent Sinner essence.
+
+### Release note
+
+- This build changes the DLL (new status class + `TurnStart` check), so **update the whole package**, not just the JSON, or the status class will be missing.
+- Framework requirements unchanged: Trainworks Reloaded **0.8.2**, Conductor **0.6.1**.
+
+## 0.4.1 Changes
 
 ### Frameworks
 
-- Trainworks Reloaded: **0.8.0**
-- Conductor: **0.6.0**
+- Trainworks Reloaded: **0.8.2**
+- Conductor: **0.6.1**
 
 ### Balance
 
@@ -216,8 +267,8 @@ Dependencies declared by this release:
 | Dependency | Version |
 | --- | --- |
 | BepInExPack | 5.4.2100 |
-| Trainworks Reloaded | 0.8.0 |
-| Conductor | 0.6.0 |
+| Trainworks Reloaded | 0.8.2 |
+| Conductor | 0.6.1 |
 
 For manual installation, close the game and install the dependencies according to their instructions. Extract the Thunderstore package and copy `plugins/DevaClan` into the game's `BepInEx/plugins/` folder. The final location should be `BepInEx/plugins/DevaClan/DevaClan.dll`, with the complete `json` and `textures` folders beside it.
 
@@ -238,6 +289,10 @@ When the train's battle with the Mother of All opened a rift between dimensions,
 - **Karmergy:** Each stack grants **+10 attack and +10 health**. It normally expires at the start of your turn, but survives death, returning to hand and Reset. Certain effects let you retain or convert it.
 - **Evoke:** A trigger supplied by **Conductor**, activated when a unit ability is used on the same floor. Deva Clan also supports room abilities triggering Evoke on that floor.
 - **Construct:** An artificial-life subtype with dedicated summon, sacrifice, Reset and enhancement synergies.
+
+## Divine War Compatibility
+
+All 14 playable units (including the starter unit Nayuta's Construct) register a hand-authored essence through Conductor's `essences` section, so the Divine War temple uses real mechanics instead of its stat-only fallback. Install `DivineWar` and `DivineWar_Conductor_Adapter` alongside this mod; neither is a dependency here, and nothing changes without them. See `docs/DivineWar-Essence.md`.
 
 ## Champions
 

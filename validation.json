@@ -3,16 +3,19 @@
   "errors": [],
   "counts": {
     "additional_tooltips": 3,
+    "atlas_icons": 2,
     "audio_clips": 2,
     "card_pools": 1,
     "card_triggers": 1,
     "cards": 65,
     "character_trigger_types": 1,
-    "character_triggers": 25,
+    "character_triggers": 28,
     "characters": 20,
     "class_card_styles": 1,
     "classes": 1,
     "effects": 101,
+    "essences": 14,
+    "upgrades": 47,
     "game_objects": 72,
     "huds": 1,
     "localization_terms": 4,
@@ -23,11 +26,10 @@
     "rewards": 1,
     "room_modifiers": 2,
     "sprites": 125,
-    "status_effects": 6,
+    "status_effects": 7,
     "subtypes": 2,
     "tracked_value_types": 2,
     "traits": 4,
-    "upgrade_masks": 2,
-    "upgrades": 33
+    "upgrade_masks": 2
   }
 }

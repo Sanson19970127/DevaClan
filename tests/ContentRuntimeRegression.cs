@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -53,7 +53,7 @@ static class ContentRuntimeRegression
     {
         var files=Directory.GetFiles(jsonRoot,"*.json",SearchOption.AllDirectories)
             .Select(p=>Path.GetRelativePath(jsonRoot,p)).OrderBy(p=>p,StringComparer.Ordinal).ToArray();
-        Check(files.Length==27,"Expected 27 modular JSON files");
+        Check(files.Length==29,"Expected 29 modular JSON files");
         using var fileProvider=new PhysicalFileProvider(Path.GetFullPath(jsonRoot));
         var provider=new MergedJsonConfigurationProvider(new MergedJsonConfigurationSource(fileProvider,false,files));
         using var config=new ConfigurationRoot(new List<IConfigurationProvider>{provider});
@@ -73,6 +73,41 @@ static class ContentRuntimeRegression
             Check(reference.id.GetFullyQualifiedName<CardEffectBase>(assembly,out var name),"Framework resolves effect: "+definition["id"]);
             var type=typeof(CardEffectBase).Assembly.GetType(name) ?? Type.GetType(name,true);
             Check(Activator.CreateInstance(type) is CardEffectBase,"Constructible effect: "+definition["id"]);
+        }
+        // DivineWar + Conductor Adapter: essences are read from the Conductor
+        // registry, so every donor/upgrade reference has to resolve to a fully
+        // qualified id and the upgrade must only use fields DivineWar can rebuild.
+        var essenceSections=config.GetSection("essences").GetChildren().ToList();
+        Check(essenceSections.Count==14,"All 14 unit essences registered");
+        var upgradeSections=config.GetSection("upgrades").GetChildren().ToList();
+        var characterIds=config.GetSection("characters").GetChildren().Select(c=>Guid.GetId("Character",c["id"])).ToHashSet();
+        var upgradeIds=upgradeSections.Select(u=>u["id"]).ToHashSet();
+        var triggerIds=config.GetSection("character_triggers").GetChildren().Select(t=>t["id"]).ToHashSet();
+        var cardIds=config.GetSection("cards").GetChildren().Select(c=>c["id"]).ToHashSet();
+        var unsupported=new[]{"filters","remove_upgrades","remove_trait_upgrades","room_ability_upgrade",
+            "bonus_unhealed_hp","x_cost_reduction","bonus_heal","restrict_size_to_room_capacity",
+            "bonus_equipment","bonus_upgrade_slot_count","upgrade_will_be_scaled_by_non_magic_power_trait",
+            "is_region_run_upgrade","is_unique","exclude_from_clones","skip_default_status_effect_notification"};
+        foreach(var essence in essenceSections)
+        {
+            var donor=essence["character"];
+            var upgrade=essence["upgrade"];
+            Check(donor!=null && donor.StartsWith("@"),"Essence donor must be a local reference");
+            Check(characterIds.Contains(Guid.GetId("Character",donor.Substring(1))),"Conductor resolves essence donor "+donor);
+            Check(upgrade!=null && upgrade.StartsWith("@"),"Essence upgrade must be a local reference");
+            var upgradeId=upgrade.Substring(1);
+            Check(upgradeIds.Contains(upgradeId),"Conductor resolves essence upgrade "+upgrade);
+            var data=upgradeSections.Single(u=>u["id"]==upgradeId);
+            foreach(var field in unsupported)
+                Check(!data.GetSection(field).Exists(),"DivineWar rejects "+field+" on "+upgradeId);
+            foreach(var reference in data.GetSection("trigger_upgrades").GetChildren())
+            {
+                var referenceId=reference.Value?.TrimStart('@');
+                Check(referenceId!=null && triggerIds.Contains(referenceId),"Essence trigger resolves: "+reference.Value);
+            }
+            var ability=data["ability_upgrade"];
+            if(ability!=null)
+                Check(ability.StartsWith("@") && cardIds.Contains(ability.Substring(1)),"Essence ability card resolves: "+ability);
         }
         var trigger=config.GetSection("card_triggers").GetChildren().Single();
         var triggerTypes=new CardTriggerTypeRegister(new Logger<CardTriggerTypeRegister>());

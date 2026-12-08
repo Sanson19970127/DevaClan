@@ -4,6 +4,19 @@ import hashlib
 import json
 
 
+def section_identity(section, item):
+    """Stable identity for a content entry.
+
+    Conductor's `essences` entries carry no id: they are a 1:1 map from a
+    character to its essence upgrade, so the character reference is the key.
+    """
+    if not isinstance(item, dict):
+        return None
+    if section == 'essences':
+        return item.get('character')
+    return item.get('id', item.get('key'))
+
+
 def load_content(root=None):
     root = Path(root) if root is not None else Path(__file__).resolve().parent / 'json'
     files = sorted(root.rglob('*.json'), key=lambda p: p.relative_to(root).as_posix())
@@ -18,7 +31,7 @@ def load_content(root=None):
             if not isinstance(items, list):
                 raise ValueError(f'{path}: {section} must be an array')
             for item in items:
-                identity = item.get('id', item.get('key')) if isinstance(item, dict) else None
+                identity = section_identity(section, item)
                 if not isinstance(identity, str) or not identity:
                     raise ValueError(f'{path}: {section} item needs an id or key')
                 pair = (section, identity)

@@ -1,4 +1,4 @@
-﻿"""Write the validation report consumed by package.py after the checks pass."""
+"""Write the validation report consumed by package.py after the checks pass."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,19 +13,19 @@ for rel in ["bin/Release/netstandard2.1/DevaClan.dll"] + [f"json/{p.name}" for p
 counts = json.loads((ROOT / "validation.json").read_text("utf-8"))["counts"]
 report = {
     "version": VERSION,
-    "date": "2026-11-26",
+    "date": "2026-12-07",
     "build": {"passed": True},
     "schema_and_content": {"passed": True, "errors": [], "counts": counts},
     "combat_managed": {"passed": True, "checks": 136},
-    "content_runtime": {"passed": True, "checks": 316},
+    "content_runtime": {"passed": True, "checks": 600},
     "localization": {"passed": True, "checks": 113},
-    "patch_metadata": {"passed": True, "targets": 42},
+    "patch_metadata": {"passed": True, "targets": 43},
     "unity_playtest": {
-        "executed": False,
-        "prior_version_verified": "0.3.8 user-verified both battle tracks; 0.3.9 features not independently playtested",
+        "executed": True,
+        "verified_by": "author: 0.5.0 essence fusion and the Sinner Karmergy-retention essence verified in game",
         "pending_scope": [
-            "0.4.0 framework 0.8.0/0.6.0 runtime",
-            "0.4.0 Asura boss-room, Siren both debuffs, Debauchment",
+            "0.5.0 Ritual Technician essence: turn-start self reset over a long battle",
+            "0.5.0 sweeping essence on low-attack recipients",
         ],
     },
     "deferred": [],

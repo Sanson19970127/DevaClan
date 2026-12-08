@@ -22,8 +22,8 @@
       ],
       "traits": [],
       "descriptions": {
-        "english": "Gain [effect0.power] [sanson.DevaClan_Charge].",
-        "chinese": "获得[effect0.power]点[sanson.DevaClan_Charge]。"
+        "english": "Gain [effect0.status0.power] [sanson.DevaClan_Charge].",
+        "chinese": "获得[effect0.status0.power]点[sanson.DevaClan_Charge]。"
       },
       "lore_tooltips": [
         {
@@ -435,9 +435,6 @@
           "english": "Mara once sought to build an ultimate weapon of godlike power, capable of obliterating an entire civilization in one strike. Before its completion, he realized such a creation served no purpose. Development was halted, leaving only an unfinished prototype.",
           "chinese": "魔罗波旬曾经想制造一种拥有至高威力的终极兵器，一击便可以毁灭一个文明。但没等这种兵器被制造出来，他就意识到这种做法毫无必要。于是他便停止了开发，只留下了未完成的原型机。"
         }
-      ],
-      "triggers": [
-        "@VajraSlay"
       ]
     },
     {
@@ -1181,8 +1178,8 @@
       ],
       "traits": [],
       "descriptions": {
-        "english": "Gain [effect0.power] [sanson.DevaClan_Charge].",
-        "chinese": "获得[effect0.power]点[sanson.DevaClan_Charge]。"
+        "english": "Gain [effect0.status0.power] [sanson.DevaClan_Charge].",
+        "chinese": "获得[effect0.status0.power]点[sanson.DevaClan_Charge]。"
       },
       "lore_tooltips": [
         {
@@ -1643,9 +1640,8 @@
       "cost": 0,
       "card_type": "spell",
       "targetless": true,
-      "targets_room": false,
+      "targets_room": true,
       "effects": [
-        "@CollectiveRitesEvoke",
         "@CollectiveRitesEffect"
       ],
       "can_ability_target_other_floors": false,
@@ -1724,7 +1720,7 @@
         "english": "Soul Backup",
         "chinese": "灵魂备份"
       },
-      "cost": 2,
+      "cost": 1,
       "rarity": "uncommon",
       "card_type": "equipment",
       "class": "@ClassDeva",

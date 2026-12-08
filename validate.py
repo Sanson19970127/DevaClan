@@ -1,10 +1,10 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json, sys, re
 import jsonschema
-from content_io import load_content
+from content_io import load_content, section_identity
 R=Path(__file__).resolve().parent
 data=load_content(R/'json')
-schema=json.loads((R/'schema-0.8.0.json').read_text('utf-8-sig'))
+schema=json.loads((R/'schema-0.8.2.json').read_text('utf-8-sig'))
 resolver=jsonschema.RefResolver(base_uri='',referrer=schema,store={})
 errors=[]
 for e in jsonschema.Draft7Validator(schema,resolver=resolver).iter_errors({k:v for k,v in data.items() if k!='huds'}):
@@ -24,7 +24,7 @@ def scan(o,path=''):
     elif isinstance(o,str) and o.startswith('@') and o[1:] not in allids|classes:errors.append('Unresolved '+path+': '+o)
 scan(data)
 for kind,items in data.items():
-    ids=[i.get('id',i.get('key')) for i in items]
+    ids=[section_identity(kind,i) for i in items]
     if len(ids)!=len(set(ids)):errors.append('Duplicate IDs in '+kind)
 for e in data['effects']:
     if e['name'] in ('@CardEffectDeva','@CardEffectDevaExorcise'):errors.append('Retired universal effect '+e['id'])
@@ -66,8 +66,12 @@ assert cards['Indulgence']['pools']==['StarterCardsOnly'], 'Indulgence must be t
 assert cards['Mantra']['pools']==['MegaPool'] and cards['Mantra']['cost']==1, 'Mantra must be a 1-cost normal spell'
 assert cards['Asceticism']['cost']==3, 'Asceticism must cost 3'
 assert data['classes'][0]['champions'][0]['starter_card']=='@Indulgence'
-assert cards['CollectiveRites']['effects']==['@CollectiveRitesEvoke','@CollectiveRitesEffect']
-assert effects['CollectiveRitesEvoke']['name']=='@CardEffectEvokeRoom'
+upgrades={u['id']:u for u in data['upgrades']}
+assert cards['SoulBackup']['cost']==1
+assert upgrades['SoulBackupUpgrade']['bonus_damage']==10 and upgrades['SoulBackupUpgrade']['bonus_hp']==10
+assert effects['MantraEffect']['param_status_effects']==[{'status':'@karmergy','count':1}]
+assert effects['AsceticismEffect']['param_status_effects']==[{'status':'@karmergy','count':3}]
+assert cards['CollectiveRites']['effects']==['@CollectiveRitesEffect']
 assert effects['RevengeCharge']['name']=='@CardEffectGuardCharge'
 assert effects['AsuraArenaAttach']['target_ignore_bosses'] is True
 assert effects['AsuraArenaAttach']['target_team']=='heroes'
@@ -143,7 +147,7 @@ assert cards['AsuraSecret']['effects']==['@AsuraSecretEffect','@AsuraSecretDaze'
 replacements={r['key'] for r in data.get('replacement_texts',[])} | {s['id'] for s in data['status_effects'] if s.get('replacement_texts')}
 for key in re.findall(r'\[\.sanson\.DevaClan_([^\]]+)\]',json.dumps(data)):
     assert key in replacements, 'Unregistered keyword '+key
-dynamic_cards={'Mantra':'effect0.power','Chant':'effect0.status0.power','SirenSong':'effect0.status0.power','Nectar':'effect0.status0.power','Exorcise':'effect0.power','Asceticism':'effect0.power','Feast':'effect0.status0.power','Anoint':'effect0.status0.power','BookOfRebirth':'effect0.status0.power','HeavenlyWrath':'effect0.status0.power','Purify':'effect1.power','SixRealms':'effect0.power','Debauchment':'effect0.status0.power'}
+dynamic_cards={'Mantra':'effect0.status0.power','Chant':'effect0.status0.power','SirenSong':'effect0.status0.power','Nectar':'effect0.status0.power','Exorcise':'effect0.power','Asceticism':'effect0.status0.power','Feast':'effect0.status0.power','Anoint':'effect0.status0.power','BookOfRebirth':'effect0.status0.power','HeavenlyWrath':'effect0.status0.power','Purify':'effect1.power','SixRealms':'effect0.power','Debauchment':'effect0.status0.power'}
 for cid,token in dynamic_cards.items():
     assert token in cards[cid].get('descriptions',{}).get('english',''), f'{cid} missing dynamic text token'
 upgrades={u['id']:u for u in data['upgrades']}
@@ -178,6 +182,63 @@ assert relics['BlissStone']['type']=='enhancer' and relics['MindfulnessStone']['
 assert upgrades['BlissStoneUpgrade']['trigger_upgrades']==['@SinnerSummon']
 assert upgrades['MindfulnessStoneUpgrade']['filters']==['@MindfulnessMask']
 assert not any(old in json.dumps(data,ensure_ascii=False) for old in ['波甸','Papiyas','Podian','Marobhodi','Bhodi'])
-print('\n'.join(errors) if errors else 'PASS: schema, local references, bilingual text, artwork, effect handlers and 0.4.0 balance contracts.')
+# --- DivineWar / Conductor essence contract -------------------------------
+# DivineWar rebuilds its own CardUpgradeData from the Conductor-registered
+# upgrade and rejects anything it cannot reproduce (see
+# DivineWar.ExternalEssenceUpgrade.Unavailable). Keep designs inside that set,
+# otherwise the temple shows "unsupported" instead of the essence.
+ESSENCE_FORBIDDEN={
+    'filters','remove_upgrades','remove_trait_upgrades','room_ability_upgrade',
+    'bonus_unhealed_hp','x_cost_reduction','bonus_heal','restrict_size_to_room_capacity',
+    'restrict_to_room_capacity','bonus_equipment','bonus_upgrade_slot_count',
+    'upgrade_will_be_scaled_by_non_magic_power_trait','is_region_run_upgrade',
+    'is_unique','exclude_from_clones','skip_default_status_effect_notification',
+}
+def unref(v):return v[1:] if isinstance(v,str) and v.startswith('@') else v
+essence_list=data.get('essences',[])
+essence_upgrades={u['id']:u for u in data['upgrades']}
+trigger_ids={t['id'] for t in data['character_triggers']}
+local_statuses={s['id'] for s in data['status_effects']}
+donors=[unref(e['character']) for e in essence_list]
+if len(donors)!=len(set(donors)):errors.append('Duplicate essence donor character')
+for e in essence_list:
+    donor=unref(e['character']);upid=unref(e['upgrade'])
+    if donor not in characters:errors.append('Essence donor is not a character: '+donor)
+    elif any(s['status']=='cardless' for s in characters[donor]['starting_status_effects']):
+        errors.append('Essence donor is cardless and cannot be sacrificed: '+donor)
+    if upid not in essence_upgrades:errors.append('Essence upgrade missing: '+upid);continue
+    u=essence_upgrades[upid]
+    for field in sorted(ESSENCE_FORBIDDEN & set(u)):
+        errors.append(f'{upid}: {field} is unsupported by DivineWar')
+    if u.get('bonus_size',0)<0:errors.append(upid+': DivineWar rejects negative bonus_size')
+    if u.get('ability_upgrade'):
+        ab=unref(u['ability_upgrade'])
+        if ab not in cards:errors.append(f'{upid}: ability_upgrade card missing: {ab}')
+        elif 'cooldown' not in cards[ab]:errors.append(f'{upid}: ability_upgrade must reference an ability card: {ab}')
+        elif cards[ab].get('card_type')!='spell':errors.append(f'{upid}: ability_upgrade must be a spell-shaped ability card: {ab}')
+    for s in u.get('status_effect_upgrades',[]):
+        if s.get('status','').startswith('@') and unref(s['status']) not in local_statuses:
+            errors.append(f'{upid}: unknown status {s["status"]}')
+    for t in u.get('trigger_upgrades',[]):
+        if unref(t) not in trigger_ids:errors.append(f'{upid}: unknown trigger {t}')
+    if not any(k in u for k in ('bonus_damage','bonus_hp','bonus_size','status_effect_upgrades','trait_upgrades','trigger_upgrades','card_trigger_upgrades','room_modifier_upgrades','ability_upgrade')):
+        errors.append(upid+': essence has no effect')
+# Conductor.UnitEssenceProcessor resolves each reference with
+# ReferencedObject.ToId(pluginKey, template) => "<key>-<template>-<id>" for @refs,
+# then looks the id up in the CharacterData / CardUpgradeData registers.
+MOD_KEY='sanson.DevaClan'
+def form_id(template,ident):return MOD_KEY+'-'+template+'-'+ident
+def resolve(template,ref):
+    if isinstance(ref,str) and ref.startswith('@'):return form_id(template,ref[1:])
+    return ref
+character_registry={form_id('Character',c['id']) for c in data['characters']}
+upgrade_registry={form_id('Upgrade',u['id']) for u in data['upgrades']}
+for e in essence_list:
+    if resolve('Character',e['character']) not in character_registry:
+        errors.append('Conductor cannot resolve essence donor: '+str(e['character']))
+    if resolve('Upgrade',e['upgrade']) not in upgrade_registry:
+        errors.append('Conductor cannot resolve essence upgrade: '+str(e['upgrade']))
+
+print('\n'.join(errors) if errors else 'PASS: schema, local references, bilingual text, artwork, effect handlers and 0.5.0 balance contracts.')
 (R/'validation.json').write_text(json.dumps({'passed':not errors,'errors':errors,'counts':{k:len(v) for k,v in data.items()}},ensure_ascii=False,indent=2),'utf-8')
 sys.exit(bool(errors))

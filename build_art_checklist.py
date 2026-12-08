@@ -179,7 +179,7 @@ with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
 md_path = ROOT / "美术素材替换清单.md"
 with open(md_path, "w", encoding="utf-8", newline="") as f:
     f.write("# 天人氏族美术素材替换清单\n\n")
-    f.write("基于 0.4.0 内容生成。替换时保持原文件名与相对路径；改尺寸/锚点后必须重新进游戏检查卡面、立绘和图标。\n\n")
+    f.write("基于 0.5.0 内容生成。替换时保持原文件名与相对路径；改尺寸/锚点后必须重新进游戏检查卡面、立绘和图标。\n\n")
     f.write("## 新增/重点素材\n\n")
     f.write("| 用途 | 文件 | 当前尺寸 | 说明 |\n|---|---|---|---|\n")
     for r in rows:

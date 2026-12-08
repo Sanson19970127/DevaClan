@@ -27,7 +27,7 @@ try {
         Move-Item -LiteralPath $legacy -Destination (Join-Path $backup 'TianRen.Plugin.dll')
     }
     Copy-Item -LiteralPath $source -Destination $pluginsDir -Recurse
-    Write-Host 'Deva Clan 0.4.0 installed. See PATCH-0.4.0.md for retest steps.'
+    Write-Host 'Deva Clan 0.5.0 installed. See PATCH-0.5.0.md for retest steps.'
     Write-Host 'Language follows the game setting: English / Simplified Chinese.'
     Write-Host ('Previous versions, if any, are preserved at: '+$backup)
 } catch { Write-Error $_; exit 1 }

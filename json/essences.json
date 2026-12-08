@@ -1,0 +1,193 @@
+{
+  "essences": [
+    { "character": "@NayutaConstruct", "upgrade": "@EssenceNayutaConstruct" },
+    { "character": "@AsuraSwordsman", "upgrade": "@EssenceAsuraSwordsman" },
+    { "character": "@GuardConstruct", "upgrade": "@EssenceGuardConstruct" },
+    { "character": "@ChantTechnician", "upgrade": "@EssenceChantTechnician" },
+    { "character": "@MechSpider", "upgrade": "@EssenceMechSpider" },
+    { "character": "@ResonanceConstruct", "upgrade": "@EssenceResonanceConstruct" },
+    { "character": "@RitualTechnician", "upgrade": "@EssenceRitualTechnician" },
+    { "character": "@Idaten", "upgrade": "@EssenceIdaten" },
+    { "character": "@Vajra", "upgrade": "@EssenceVajra" },
+    { "character": "@Siren", "upgrade": "@EssenceSiren" },
+    { "character": "@ChargeGunner", "upgrade": "@EssenceChargeGunner" },
+    { "character": "@EmberConverter", "upgrade": "@EssenceEmberConverter" },
+    { "character": "@AttackConstruct", "upgrade": "@EssenceAttackConstruct" },
+    { "character": "@Sinner", "upgrade": "@EssenceSinner" }
+  ],
+  "upgrades": [
+    {
+      "id": "EssenceNayutaConstruct",
+      "titles": { "english": "Nayuta's Construct", "chinese": "那由多的造物" },
+      "descriptions": { "english": "+1[attack], +1[health].", "chinese": "+1[attack]，+1[health]。" },
+      "bonus_damage": 1,
+      "bonus_hp": 1,
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceAsuraSwordsman",
+      "titles": { "english": "Asura Swordsman", "chinese": "修罗剑豪" },
+      "descriptions": { "english": "-10[attack]. Gains [sweep].", "chinese": "-10[attack]，获得[sweep]。" },
+      "bonus_damage": -10,
+      "status_effect_upgrades": [ { "status": "sweep", "count": 1 } ],
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceGuardConstruct",
+      "titles": { "english": "Guard Construct", "chinese": "守卫造物" },
+      "descriptions": { "english": "+20[health]. Every 2 times this unit takes damage, gain 1 [sanson.DevaClan_Charge].", "chinese": "+20[health]。每受到2次伤害，获得1点[sanson.DevaClan_Charge]。" },
+      "bonus_hp": 20,
+      "trigger_upgrades": [ "@GuardRevenge" ],
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceChantTechnician",
+      "titles": { "english": "Chant Technician", "chinese": "诵经技师" },
+      "descriptions": { "english": "+5[health]. Replaces this unit's ability with Chant.", "chinese": "+5[health]。用「诵经」替换该单位的主动能力。" },
+      "bonus_hp": 5,
+      "ability_upgrade": "@Chant",
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceMechSpider",
+      "titles": { "english": "Mech Spider", "chinese": "机械蜘蛛" },
+      "descriptions": { "english": "+10[attack], +10[health]. Replaces this unit's ability with Silk Pull.", "chinese": "+10[attack]，+10[health]。用「蛛丝牵引」替换该单位的主动能力。" },
+      "bonus_damage": 10,
+      "bonus_hp": 10,
+      "ability_upgrade": "@SilkPull",
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceResonanceConstruct",
+      "titles": { "english": "Resonance Construct", "chinese": "共鸣造物" },
+      "descriptions": { "english": "+5[health]. Evoke: deal 30 damage to the front enemy.", "chinese": "+5[health]。营造：对前排敌人造成30点伤害。" },
+      "bonus_hp": 5,
+      "trigger_upgrades": [ "@EssenceResonanceEvoke" ],
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceRitualTechnician",
+      "titles": { "english": "Ritual Technician", "chinese": "超度技师" },
+      "descriptions": { "english": "+5[health]. At the start of your turn, reset this unit.", "chinese": "+5[health]。你的回合开始时，重置该单位。" },
+      "bonus_hp": 5,
+      "trigger_upgrades": [ "@EssenceTurnReset" ],
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceIdaten",
+      "titles": { "english": "Idaten Construct", "chinese": "韦驮天造物" },
+      "descriptions": { "english": "+5[attack], -1 cost, [burst] 1. Replaces this unit's ability with Idaten's Speed.", "chinese": "+5[attack]，费用-1，[burst] 1。用「韦驮天之速」替换该单位的主动能力。" },
+      "bonus_damage": 5,
+      "cost_reduction": 1,
+      "status_effect_upgrades": [ { "status": "burst", "count": 1 } ],
+      "ability_upgrade": "@IdatenSpeed",
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceVajra",
+      "titles": { "english": "Vajra Construct", "chinese": "造物金刚" },
+      "descriptions": { "english": "+90[attack], +30[health], [restricted]. Replaces this unit's ability with Vajra Glare (CD5). Slay: reduce this unit's ability cooldown by 1.", "chinese": "+90[attack]，+30[health]，[restricted]。用「金刚怒目」（CD5）替换该单位的主动能力。杀戮：该单位的主动能力冷却减少1回合。" },
+      "bonus_damage": 90,
+      "bonus_hp": 30,
+      "status_effect_upgrades": [ { "status": "restricted", "count": 1 } ],
+      "ability_upgrade": "@VajraGlare",
+      "trigger_upgrades": [ "@VajraSlay" ],
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceSiren",
+      "titles": { "english": "Melodic Siren", "chinese": "妙音歌姬" },
+      "descriptions": { "english": "+5[attack], +10[health]. Replaces this unit's ability with Siren Song.", "chinese": "+5[attack]，+10[health]。用「靡靡之音」替换该单位的主动能力。" },
+      "bonus_damage": 5,
+      "bonus_hp": 10,
+      "ability_upgrade": "@SirenSong",
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceChargeGunner",
+      "titles": { "english": "Charge Gunner", "chinese": "充能枪手" },
+      "descriptions": { "english": "+10[attack], [piercing] 1.", "chinese": "+10[attack]，[piercing] 1。" },
+      "bonus_damage": 10,
+      "status_effect_upgrades": [ { "status": "piercing", "count": 1 } ],
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceEmberConverter",
+      "titles": { "english": "Ember Converter", "chinese": "薪火转换器" },
+      "descriptions": { "english": "+5[health]. On summon, gain 1 Ember.", "chinese": "+5[health]。召唤时获得1点余烬。" },
+      "bonus_hp": 5,
+      "trigger_upgrades": [ "@EssenceEmberSummon" ],
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceAttackConstruct",
+      "titles": { "english": "Attack Construct", "chinese": "攻击造物" },
+      "descriptions": { "english": "+10[attack].", "chinese": "+10[attack]。" },
+      "bonus_damage": 10,
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    },
+    {
+      "id": "EssenceSinner",
+      "titles": { "english": "Indulgent Sinner", "chinese": "沉湎罪人" },
+      "descriptions": { "english": "-10[attack], -10[health]. At turn start, this unit keeps all of its [sanson.DevaClan_karmergy]. On summon, gain 2 [sanson.DevaClan_karmergy].", "chinese": "-10[attack]，-10[health]。回合开始时，该单位保留全部[sanson.DevaClan_karmergy]。召唤时获得2点[sanson.DevaClan_karmergy]。" },
+      "bonus_damage": -10,
+      "bonus_hp": -10,
+      "status_effect_upgrades": [ { "status": "@essenceRetention", "count": 1 } ],
+      "trigger_upgrades": [ "@SinnerSummon" ],
+      "hide_icon_on_card": true,
+      "show_description_on_cards": false
+    }
+  ],
+  "effects": [
+    {
+      "id": "EssenceSelfReset",
+      "name": "@CardEffectResetUnit",
+      "target_mode": "self",
+      "target_team": "monsters",
+      "param_int": 0,
+      "additional_tooltips": [ "@ResetTip" ]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "EssenceResonanceEvoke",
+      "trigger": { "id": "@Evoke", "mod_reference": "Conductor" },
+      "effects": [ "@ResonanceDamage" ],
+      "descriptions": {
+        "english": "Deal [effect0.power] damage to the front enemy.",
+        "chinese": "对前排敌人造成[effect0.power]点伤害。"
+      }
+    },
+    {
+      "id": "EssenceTurnReset",
+      "trigger": "on_team_turn_begin",
+      "effects": [ "@EssenceSelfReset" ],
+      "descriptions": {
+        "english": "Reset this unit.",
+        "chinese": "重置该单位。"
+      }
+    },
+    {
+      "id": "EssenceEmberSummon",
+      "trigger": "on_spawn",
+      "effects": [ "@ConvertEffect" ],
+      "descriptions": {
+        "english": "Gain [effect0.power] Ember.",
+        "chinese": "获得[effect0.power]点余烬。"
+      }
+    }
+  ]
+}

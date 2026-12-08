@@ -423,8 +423,8 @@
     },
     {
       "id": "SoulBackupUpgrade",
-      "bonus_damage": 20,
-      "bonus_hp": 20,
+      "bonus_damage": 10,
+      "bonus_hp": 10,
       "icon": "@SoulBackupIcon",
       "trigger_upgrades": [
         "@SoulBackupReset"

@@ -1,5 +1,6 @@
 param([string]$GameDir = 'D:\SteamLibrary\steamapps\common\Monster Train 2', [string]$DotnetDir = "$PSScriptRoot/../dotnet")
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'csc-host.ps1')
 $outDir = Join-Path $PSScriptRoot 'bin/Release/netstandard2.1'
 New-Item -ItemType Directory -Force $outDir | Out-Null
 $sdk = Get-ChildItem "$DotnetDir/sdk" -Directory | Sort-Object Name -Descending | Select-Object -First 1
@@ -14,5 +15,4 @@ $argsList += $refs | ForEach-Object { '-r:' + $_.FullName }
 $argsList += Get-ChildItem "$PSScriptRoot/src/*.cs" | ForEach-Object { $_.FullName }
 $responseFile = Join-Path $outDir 'compile.rsp'
 $argsList | ForEach-Object { '"' + $_ + '"' } | Set-Content -Encoding UTF8 $responseFile
-& "$DotnetDir/dotnet.exe" "$($sdk.FullName)/Roslyn/bincore/csc.dll" -noconfig "@$responseFile"
-if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
+if (-not (Invoke-Csc -DotnetDir $DotnetDir -Sdk $sdk.FullName -ResponseFile $responseFile)) { throw 'Compilation failed.' }

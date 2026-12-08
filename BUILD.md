@@ -1,4 +1,4 @@
-# 源码构建与验证
+﻿# 源码构建与验证
 
 需要《怪物火车2》、BepInEx 5、Trainworks Reloaded 0.8.0、Conductor 0.6.0 与 .NET 8 SDK。
 
@@ -16,4 +16,14 @@ DLL 输出到 `bin/Release/netstandard2.1/DevaClan.dll`。效果类按独立文�
 
 **美术打包约定**：`package.py` 会优先使用输出目录下的 `textures/`（默认即 `发布母版/textures/`）作为包内全部美术素材；只有某张图在该目录缺失时才回退到工程 `textures/`。因此每次更新后只需把新美术放进 `发布母版/textures/`，再运行打包即可，不需要手动解压替换。
 
-本次完整修改及游戏内待验收清单见 `PATCH-0.4.0.md`。托管测试不运行 Unity 场景，也不表示游戏实战已通过。
+本次完整修改及游戏内待验收清单见 `PATCH-0.5.0.md`。托管测试不运行 Unity 场景，也不表示游戏实战已通过。
+
+## 编译被安全软件拦截（CS2012）
+
+本机装有金山毒霸（铠甲防御）。它只拦截 `D:\game\火车\dotnet\dotnet.exe` 这个便携宿主写 DLL，报：
+
+    error CS2012: 无法打开“…DevaClan.dll”进行写入 -- Access to the path … is denied.
+
+同一份 Roslyn、换用系统宿主 `C:\Program Files\dotnet\dotnet.exe` 就能正常写盘（已验证）。`build.ps1` 现在会在检测到 CS2012 时自动改用系统宿主重试一次，日志里会打印 `Retrying with the system dotnet host...`，不需要手动处理。若两个宿主都失败，再考虑给工作区目录加安全软件白名单。
+
+另外 `build.ps1` 必须保持纯 ASCII：PowerShell 5.1 读取无 BOM 的 UTF-8 脚本时按 GBK 解码，中文注释里的全角符号可能吞掉收尾引号，报 `Missing closing '}'` 之类的解析错误。

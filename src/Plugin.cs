@@ -16,7 +16,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace DevaClan;
 
-[BepInPlugin("sanson.DevaClan", "Deva Clan / 天人氏族", "0.4.0")]
+[BepInPlugin("sanson.DevaClan", "Deva Clan / 天人氏族", "0.5.0")]
 [BepInDependency("TrainworksReloaded.Plugin", BepInDependency.DependencyFlags.HardDependency)]
 [BepInDependency("Conductor", BepInDependency.DependencyFlags.HardDependency)]
 public sealed class Plugin : BaseUnityPlugin
@@ -46,6 +46,8 @@ public sealed class Plugin : BaseUnityPlugin
 	internal static SubtypeData Construct;
 
 	internal static string KarmaId;
+
+	internal static string EssenceRetentionId;
 
 	internal static CharacterTriggerData.Trigger ResetTrigger;
 
@@ -101,6 +103,7 @@ public sealed class Plugin : BaseUnityPlugin
 			}
 			Construct = c.GetInstance<IRegister<SubtypeData>>().GetValueOrDefault("sanson.DevaClan".GetId("Subtype", "Construct"));
 			KarmaId = c.GetInstance<IRegister<StatusEffectData>>().GetValueOrDefault("sanson.DevaClan".GetId("StatusEffect", "karmergy")).GetStatusId();
+			EssenceRetentionId = c.GetInstance<IRegister<StatusEffectData>>().GetValueOrDefault("sanson.DevaClan".GetId("StatusEffect", "essenceRetention"))?.GetStatusId();
 			ChargeStat = c.GetInstance<IRegister<CardStatistics.TrackedValueType>>().GetValueOrDefault("sanson.DevaClan".GetId("TrackedValueTypeEnum", "Charge"), CardStatistics.TrackedValueType.SubtypeInDeck);
 			ResetTrigger = c.GetInstance<IRegister<CharacterTriggerData.Trigger>>().GetValueOrDefault("sanson.DevaClan".GetId("CTriggerEnum", "OnReset"), CharacterTriggerData.Trigger.OnDeath);
 			BattleMusicPool.Bind(c.GetInstance<IRegister<UnityEngine.AudioClip>>(), root);
@@ -119,7 +122,7 @@ public sealed class Plugin : BaseUnityPlugin
 			Log.LogInfo($"DEVA LOCALIZATION: initialized translation storage for {LocalizationCompatibility.RepairedTerms} terms.");
 		});
 		new Harmony("sanson.DevaClan").PatchAll();
-		Log.LogInfo("Deva Clan 0.4.0 loaded; updates to Trainworks 0.8.0 / Conductor 0.6.0.");
+		Log.LogInfo("Deva Clan 0.5.0 loaded; Trainworks 0.8.2 / Conductor 0.6.1, Divine War essences registered.");
 	}
 
 	internal static bool Has(ICoreGameManagers g, string id)

@@ -64,6 +64,10 @@ internal static class TurnStart
 			{
 				int statusEffectStacks2 = item.GetStatusEffectStacks(Plugin.KarmaId);
 				int num = BalanceRules.RetainedKarmergy(statusEffectStacks2, item.GetTeamType() == Team.Type.Monsters, retain, feastFloors.Contains(i2));
+				if (item.GetTeamType() == Team.Type.Monsters && !string.IsNullOrEmpty(Plugin.EssenceRetentionId) && item.HasStatusEffect(Plugin.EssenceRetentionId))
+				{
+					num = statusEffectStacks2;
+				}
 				if (statusEffectStacks2 > num)
 				{
 					item.RemoveStatusEffect(Plugin.KarmaId, statusEffectStacks2 - num, allowModification: false);

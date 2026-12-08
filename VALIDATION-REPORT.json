@@ -1,6 +1,6 @@
 {
-  "version": "0.4.0",
-  "date": "2026-11-26",
+  "version": "0.5.0",
+  "date": "2026-12-07",
   "build": {
     "passed": true
   },
@@ -9,16 +9,19 @@
     "errors": [],
     "counts": {
       "additional_tooltips": 3,
+      "atlas_icons": 2,
       "audio_clips": 2,
       "card_pools": 1,
       "card_triggers": 1,
       "cards": 65,
       "character_trigger_types": 1,
-      "character_triggers": 25,
+      "character_triggers": 28,
       "characters": 20,
       "class_card_styles": 1,
       "classes": 1,
       "effects": 101,
+      "essences": 14,
+      "upgrades": 47,
       "game_objects": 72,
       "huds": 1,
       "localization_terms": 4,
@@ -29,12 +32,11 @@
       "rewards": 1,
       "room_modifiers": 2,
       "sprites": 125,
-      "status_effects": 6,
+      "status_effects": 7,
       "subtypes": 2,
       "tracked_value_types": 2,
       "traits": 4,
-      "upgrade_masks": 2,
-      "upgrades": 33
+      "upgrade_masks": 2
     }
   },
   "combat_managed": {
@@ -43,7 +45,7 @@
   },
   "content_runtime": {
     "passed": true,
-    "checks": 316
+    "checks": 600
   },
   "localization": {
     "passed": true,
@@ -51,30 +53,32 @@
   },
   "patch_metadata": {
     "passed": true,
-    "targets": 42
+    "targets": 43
   },
   "unity_playtest": {
-    "executed": false,
-    "prior_version_verified": "0.3.8 user-verified both battle tracks; 0.3.9 features not independently playtested",
+    "executed": true,
+    "verified_by": "author: 0.5.0 essence fusion and the Sinner Karmergy-retention essence verified in game",
     "pending_scope": [
-      "0.4.0 framework 0.8.0/0.6.0 runtime",
-      "0.4.0 Asura boss-room, Siren both debuffs, Debauchment"
+      "0.5.0 Ritual Technician essence: turn-start self reset over a long battle",
+      "0.5.0 sweeping essence on low-attack recipients"
     ]
   },
   "deferred": [],
   "fingerprints": {
-    "bin/Release/netstandard2.1/DevaClan.dll": "7f46190dc25e74fe929b661b1f38faf53f3d89ab1790f499fbfe1bf051714b3b",
+    "bin/Release/netstandard2.1/DevaClan.dll": "ce7738478f32c8e33e5704db2545193c34a8c5dcafa5c58e2ecf4dcce5dd55fb",
     "json/additional_tooltips.json": "9386c175ea22ffb02959151e2cac5a41eb711332815a441544bc3c89692dfc2b",
+    "json/atlas_icons.json": "d91a10cc1cab37cefaa7654cae27565b5871a1cd14537123d594235758c4d022",
     "json/audio_clips.json": "80f0aaf99b89e6d48e20078273b02153d7b79d135eb92e919dde497a08be1830",
     "json/card_pools.json": "5b6bbb493d068bdb9b94d37e32f42bbb4f03d2288a09a5198b5a3682b9e84160",
     "json/card_triggers.json": "07803344a76250078f4ba491b46991e1bc716bcc26a923e218f59f2cfea932b3",
-    "json/cards.json": "137b130fe06308a017c2c668cf936ecdc7d58adeb09c18779cda7d5c69c17779",
+    "json/cards.json": "99cc62a799665d755ef18506bf77fe9a609ddba8f9c30b138e9978061d2efc2d",
     "json/character_trigger_types.json": "072aff35b713bd92f8dca28ba4bf593890ad7e6d5624a0c3891b07387b9a68ce",
     "json/character_triggers.json": "dbc884b829c5f08746d6e52429f6ed4d0c59a57c0fca6714b26ad40a15f291f8",
     "json/characters.json": "258bff28055957b689bd154aabdba9e1629fd564d6d22090591715e1daf4de49",
     "json/class_card_styles.json": "f85f3d32e09eb09d362710e8ee645b5ac409b0604f2ec89eee8abe0b4524f28a",
     "json/classes.json": "e42268479e3a7361635ce7232913dc09b4d3a428bbcaaf18dad72e4b6c0cc4db",
-    "json/effects.json": "0da0539ec9d96c463321067f145a5ae1285af7037f198b0bb2bc2e4419ac38b5",
+    "json/effects.json": "1c6a53de8c71e062691f812637cb7267396d55e1a18c0ee9d7681d2d74b6fe2d",
+    "json/essences.json": "c5933dd9f0518aea8a03dfacc2057b58eec59419a24ef8327b97e1d536f8525e",
     "json/game_objects.json": "9ca3b1f7b1d4a9f0211c9e8377038e1d56d4e7ef1e15b02b7816af190b296cae",
     "json/huds.json": "e2420f0e9618481e3b12effe4f90eb00201a2e648586f4611ff68f46fdfbd0c3",
     "json/localization_terms.json": "6e942e2d9f98b2d6d8c82c8c2835aa61d8378d38c46961e77fb267a2305b4b35",
@@ -85,11 +89,11 @@
     "json/rewards.json": "02a1549f26b4c946607545a382c7ed3b42ad750254e60e15ceef206715fdd735",
     "json/room_modifiers.json": "01d72094f800c9deba13f9c056a2f7f13721baccb99a599f4e87a5db4e144a02",
     "json/sprites.json": "b61650361605fdca92d3cd49944bf299ca3a4f6356850942c8408c44d7f55a33",
-    "json/status_effects.json": "d4f303635b54ed4f27a06c70a276ecf610d35291eb98eaa36dfd8e30d8cbbd4d",
+    "json/status_effects.json": "528023125a7d4fc57dffb1495d666e7a2e6803f6548c11fb3c39bea5d47e8773",
     "json/subtypes.json": "788a773d2339cd2941d0fd9519dbde89d175de1580bb2885cb46baded45047c5",
     "json/tracked_value_types.json": "cf98535b52ef0195ab21cb9b879c02a660d066fc8d165f96e50dbef3b66ce869",
     "json/traits.json": "e93dd7f222fb5840de370ea635a519cc3002851cea5a1ce0cdc7961c3fda79e6",
     "json/upgrade_masks.json": "f47e6557072eb9bbdcd24e0a24a9d358c9dc5182855efdb5c266e534c316c0ad",
-    "json/upgrades.json": "7449d1003241cf20b96dca7826386929dec3b0291e2bc608dd41cb220f66c9b4"
+    "json/upgrades.json": "05d6575521a1dbb7970faf47fab4a0af114fcfcecedc27de6b7cb569d754a6fd"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "atlas_icons": [
+    {
+      "id": "KarmaIcon",
+      "path": "textures/icons/KarmaIcon.png"
+    },
+    {
+      "id": "TemporaryIcon",
+      "path": "textures/icons/TemporaryIcon.png"
+    }
+  ]
+}

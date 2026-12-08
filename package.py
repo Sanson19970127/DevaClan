@@ -73,7 +73,7 @@ for p in sorted(texture_root.rglob('*')):
 payload=[(src,arc) for arc,src in entries.items()]
 assert all(src.is_file() for src,_ in payload)
 
-docs=['README.md','简介.txt','PATCH-0.4.0.md','BUILD.md','CONTENT-CATALOG.csv','美术素材替换清单.md','美术素材替换清单.csv','THIRD-PARTY-NOTICES.txt','LICENSE','VALIDATION-REPORT.json']
+docs=['README.md','简介.txt','PATCH-0.5.0.md','BUILD.md','CONTENT-CATALOG.csv','美术素材替换清单.md','美术素材替换清单.csv','THIRD-PARTY-NOTICES.txt','LICENSE','VALIDATION-REPORT.json']
 def archive(name,entries):
  p=out/name
  with zipfile.ZipFile(p,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:

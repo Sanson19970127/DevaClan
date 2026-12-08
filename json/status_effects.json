@@ -137,6 +137,25 @@
       "display_category": "positive",
       "param_int": 15,
       "icon": "@KarmaIcon"
+    },
+    {
+      "id": "essenceRetention",
+      "class_name": "@StatusEffectEssenceRetention",
+      "names": {
+        "english": "Karmergy Kept",
+        "chinese": "业力全留"
+      },
+      "card_tooltips": {
+        "english": "At turn start, this unit keeps all of its Karmergy.",
+        "chinese": "回合开始时，该单位保留全部业力。"
+      },
+      "character_tooltips": {
+        "english": "At turn start, this unit keeps all of its Karmergy.",
+        "chinese": "回合开始时，该单位保留全部业力。"
+      },
+      "is_stackable": false,
+      "display_category": "positive",
+      "icon": "@KarmaIcon"
     }
   ]
 }
