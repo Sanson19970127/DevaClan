@@ -1,6 +1,6 @@
 {
-  "version": "0.5.0",
-  "date": "2026-12-07",
+  "version": "0.5.1",
+  "date": "2026-12-11",
   "build": {
     "passed": true
   },
@@ -57,28 +57,31 @@
   },
   "unity_playtest": {
     "executed": true,
-    "verified_by": "author: 0.5.0 essence fusion and the Sinner Karmergy-retention essence verified in game",
+    "verified_by": "author: 0.5.0 essence fusion and the Sinner Karmergy-retention essence verified in game; 0.5.1 changes pending playtest",
     "pending_scope": [
+      "0.5.1 camera focus while selecting/placing/killing",
+      "0.5.1 Purify Silence 1 and Vajra next-ability cooldown",
+      "0.5.1 Vajra essence +2 capacity",
       "0.5.0 Ritual Technician essence: turn-start self reset over a long battle",
       "0.5.0 sweeping essence on low-attack recipients"
     ]
   },
   "deferred": [],
   "fingerprints": {
-    "bin/Release/netstandard2.1/DevaClan.dll": "ce7738478f32c8e33e5704db2545193c34a8c5dcafa5c58e2ecf4dcce5dd55fb",
+    "bin/Release/netstandard2.1/DevaClan.dll": "12cd52b0e4d67205598a5234886fbb31b81da18e8ed0901ee8e97739b20eff78",
     "json/additional_tooltips.json": "9386c175ea22ffb02959151e2cac5a41eb711332815a441544bc3c89692dfc2b",
     "json/atlas_icons.json": "d91a10cc1cab37cefaa7654cae27565b5871a1cd14537123d594235758c4d022",
     "json/audio_clips.json": "80f0aaf99b89e6d48e20078273b02153d7b79d135eb92e919dde497a08be1830",
     "json/card_pools.json": "5b6bbb493d068bdb9b94d37e32f42bbb4f03d2288a09a5198b5a3682b9e84160",
     "json/card_triggers.json": "07803344a76250078f4ba491b46991e1bc716bcc26a923e218f59f2cfea932b3",
-    "json/cards.json": "99cc62a799665d755ef18506bf77fe9a609ddba8f9c30b138e9978061d2efc2d",
+    "json/cards.json": "d4f8ea465776ca0decbd72997c0fb4628a634a3e8dc5585e0b2b889a1abca053",
     "json/character_trigger_types.json": "072aff35b713bd92f8dca28ba4bf593890ad7e6d5624a0c3891b07387b9a68ce",
-    "json/character_triggers.json": "dbc884b829c5f08746d6e52429f6ed4d0c59a57c0fca6714b26ad40a15f291f8",
+    "json/character_triggers.json": "eece4c14f1cd275c74b8ff9bfd0d1cc64494f5d201debbcfcafbfb776a83299f",
     "json/characters.json": "258bff28055957b689bd154aabdba9e1629fd564d6d22090591715e1daf4de49",
     "json/class_card_styles.json": "f85f3d32e09eb09d362710e8ee645b5ac409b0604f2ec89eee8abe0b4524f28a",
     "json/classes.json": "e42268479e3a7361635ce7232913dc09b4d3a428bbcaaf18dad72e4b6c0cc4db",
-    "json/effects.json": "1c6a53de8c71e062691f812637cb7267396d55e1a18c0ee9d7681d2d74b6fe2d",
-    "json/essences.json": "c5933dd9f0518aea8a03dfacc2057b58eec59419a24ef8327b97e1d536f8525e",
+    "json/effects.json": "d8f9cd9e95e4c571406ca696f9e133f7b49dab1ddcc78c79cf5b9c19042e87cd",
+    "json/essences.json": "e354248ef4ff07cdb60bb577c063f8cc821f69a04cdbde103bc9a156b862004a",
     "json/game_objects.json": "9ca3b1f7b1d4a9f0211c9e8377038e1d56d4e7ef1e15b02b7816af190b296cae",
     "json/huds.json": "e2420f0e9618481e3b12effe4f90eb00201a2e648586f4611ff68f46fdfbd0c3",
     "json/localization_terms.json": "6e942e2d9f98b2d6d8c82c8c2835aa61d8378d38c46961e77fb267a2305b4b35",

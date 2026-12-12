@@ -26,8 +26,6 @@ internal sealed class Memory
 
 	public HashSet<CharacterState> Stasis = new HashSet<CharacterState>();
 
-	public Dictionary<CharacterState, int> TurnSilence = new Dictionary<CharacterState, int>();
-
 	public HashSet<CardState> TemporaryCards = new HashSet<CardState>();
 
 	public HashSet<CharacterState> TemporaryUnits = new HashSet<CharacterState>();
@@ -47,7 +45,6 @@ internal sealed class Memory
 			Relentless = new HashSet<int>(Relentless),
 			GiantOwners = new Dictionary<CardState, CardState>(GiantOwners),
 			Stasis = new HashSet<CharacterState>(Stasis),
-			TurnSilence = new Dictionary<CharacterState, int>(TurnSilence),
 			TemporaryCards = new HashSet<CardState>(TemporaryCards),
 			TemporaryUnits = new HashSet<CharacterState>(TemporaryUnits)
 		};

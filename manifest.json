@@ -1,8 +1,8 @@
 {
   "name": "DevaClan",
-  "version_number": "0.5.0",
+  "version_number": "0.5.1",
   "website_url": "",
-  "description": "Deva Clan 0.5.0. Divine War compatibility: 14 hand-authored unit essences registered through Conductor, plus a new Karmergy-retention status; updated for Trainworks Reloaded 0.8.2 and Conductor 0.6.1.",
+  "description": "Deva Clan 0.5.1. Camera/focus fix, Purify Silence 1, Vajra next-ability cooldown, +2 capacity Vajra essence, and updated for Trainworks Reloaded 0.8.2 / Conductor 0.6.1.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2100",
     "MT2-Trainworks_Reloaded-0.8.2",

@@ -114,7 +114,8 @@ assert 'effect0.status1.power' in cards['SirenSong']['descriptions']['chinese']
 assert '@VajraSlay' in characters['Vajra']['triggers']
 vslay=next(x for x in data['character_triggers'] if x['id']=='VajraSlay')
 assert vslay['trigger']=='on_kill' and vslay['effects']==['@VajraSlayCooldown']
-assert effects['VajraSlayCooldown']['name']=='CardEffectAdjustAbilityCooldown' and effects['VajraSlayCooldown']['param_int']==-1
+assert effects['VajraSlayCooldown']['name']=='@CardEffectGainCharge' and effects['VajraSlayCooldown']['param_int']==1
+assert next(u for u in data['upgrades'] if u['id']=='EssenceVajra')['bonus_size']==2
 # Banner unit swap
 assert 'SubtypesData_BannerUnit' in characters['AttackConstruct']['subtypes'] and cards['AttackConstruct']['pools']==['UnitsAllBanner','@DevaBannerPool']
 assert 'SubtypesData_BannerUnit' not in characters['RitualTechnician']['subtypes'] and cards['RitualTechnician']['pools']==['MegaPool']
@@ -125,7 +126,7 @@ for cid in ['Liberation','Format']:
     assert '@KarmergyZero' not in cards[cid]['effects'], cid
 assert effects['KarmergyZero']['target_mode']=='room' and effects['KarmergyZero']['param_status_effects']==[{'status':'@karmergy','count':0}]
 purify=cards['Purify']; assert purify['effects']==['@PurifySilence','@PurifyDamage','@KarmergyZero']
-assert effects['PurifySilence']['name']=='@CardEffectTurnSilence' and effects['PurifyDamage']['name']=='CardEffectDamage' and effects['PurifyDamage']['param_int']==5
+assert effects['PurifySilence']['name']=='CardEffectAddStatusEffect' and effects['PurifySilence']['param_status_effects']==[{'status':'silenced','count':1}] and effects['PurifyDamage']['name']=='CardEffectDamage' and effects['PurifyDamage']['param_int']==5
 assert 'effect1.power' in purify['descriptions']['english'] and 'effect1.power' in purify['descriptions']['chinese']
 assert '@Permafrost' in cards['SixRealms']['traits'] and '@Retain' not in cards['SixRealms']['traits']
 assert effects['ExorciseEffect']['name']=='CardEffectDamage' and effects['ExorciseCharge']['param_int']==1
@@ -239,6 +240,6 @@ for e in essence_list:
     if resolve('Upgrade',e['upgrade']) not in upgrade_registry:
         errors.append('Conductor cannot resolve essence upgrade: '+str(e['upgrade']))
 
-print('\n'.join(errors) if errors else 'PASS: schema, local references, bilingual text, artwork, effect handlers and 0.5.0 balance contracts.')
+print('\n'.join(errors) if errors else 'PASS: schema, local references, bilingual text, artwork, effect handlers and 0.5.1 balance contracts.')
 (R/'validation.json').write_text(json.dumps({'passed':not errors,'errors':errors,'counts':{k:len(v) for k,v in data.items()}},ensure_ascii=False,indent=2),'utf-8')
 sys.exit(bool(errors))

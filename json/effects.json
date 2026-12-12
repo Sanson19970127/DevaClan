@@ -647,10 +647,10 @@
     },
     {
       "id": "PurifySilence",
-      "name": "@CardEffectTurnSilence",
+      "name": "CardEffectAddStatusEffect",
       "target_mode": "room",
       "target_team": "heroes",
-      "param_int": 1,
+      "param_int": 0,
       "param_status_effects": [
         {
           "status": "silenced",
@@ -878,11 +878,13 @@
     },
     {
       "id": "VajraSlayCooldown",
-      "name": "CardEffectAdjustAbilityCooldown",
+      "name": "@CardEffectGainCharge",
       "target_mode": "self",
       "target_team": "monsters",
-      "param_int": -1,
-      "param_bool": false
+      "param_int": 1,
+      "additional_tooltips": [
+        "@ChargeTip"
+      ]
     },
     {
       "id": "NayutaSwarmHaste2Effect",

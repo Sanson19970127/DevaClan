@@ -312,8 +312,8 @@
         "@VajraSlayCooldown"
       ],
       "descriptions": {
-        "english": "Slay: Reduce this unit's ability cooldown by 1.",
-        "chinese": "杀戮：本角色的主动能力冷却减少1回合。"
+        "english": "Slay: Gain 1 Charge.",
+        "chinese": "杀戮：获得1点充能。"
       }
     }
   ]

@@ -1508,8 +1508,8 @@
       ],
       "traits": [],
       "descriptions": {
-        "english": "Apply Silence until the end of this turn and deal [effect1.power] damage to all enemies on this floor.",
-        "chinese": "在本回合对本层所有敌人施加沉默，并造成[effect1.power]点伤害。"
+        "english": "Apply Silence 1 and deal [effect1.power] damage to all enemies on this floor.",
+        "chinese": "对本层所有敌人施加静默1，并造成[effect1.power]点伤害。"
       },
       "lore_tooltips": [
         {

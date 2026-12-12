@@ -30,22 +30,6 @@ internal static class TurnStart
 			}
 		}
 		BattleMemory.Active.Relentless.Clear();
-		KeyValuePair<CharacterState, int>[] array = BattleMemory.Active.TurnSilence.ToArray();
-		int i;
-		for (i = 0; i < array.Length; i++)
-		{
-			KeyValuePair<CharacterState, int> keyValuePair = array[i];
-			CharacterState key = keyValuePair.Key;
-			if (key != null && !key.IsDestroyed && key.IsAlive)
-			{
-				int statusEffectStacks = key.GetStatusEffectStacks("silenced");
-				if (statusEffectStacks > 0)
-				{
-					key.RemoveStatusEffect("silenced", Math.Min(statusEffectStacks, keyValuePair.Value), allowModification: false);
-				}
-			}
-		}
-		BattleMemory.Active.TurnSilence.Clear();
 		foreach (CharacterState stasi in BattleMemory.Active.Stasis)
 		{
 			if (stasi != null && !stasi.IsDestroyed && stasi.IsAlive)
@@ -54,7 +38,7 @@ internal static class TurnStart
 			}
 		}
 		BattleMemory.Active.Stasis.Clear();
-		for (int i2 = 0; i2 < g.GetRoomManager().GetNumRooms(); i2 = i)
+		for (int i2 = 0; i2 < g.GetRoomManager().GetNumRooms(); i2++)
 		{
 			List<CharacterState> list = Plugin.Floor(g.GetRoomManager().GetRoom(i2), Team.Type.Heroes | Team.Type.Monsters);
 			int retain = (from c in list
@@ -77,7 +61,6 @@ internal static class TurnStart
 					yield return item.Sacrifice(null);
 				}
 			}
-			i = i2 + 1;
 		}
 		if (isFirstTurn && Plugin.Has(g, "ReserveEnergy"))
 		{
